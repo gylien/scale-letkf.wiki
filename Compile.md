@@ -11,7 +11,7 @@ $ export AGGRESSIVE=T
 $ export SCALE_SYS=K
 $ export AGGRESSIVE=T
 $ cd scale/scale-rm/src
-$ make  # 'make -j 8' for parallel compiling using 8 threads'
+$ make  # 'make -j 8' for parallel compiling using 8 threads
  ```
 
 It uses configuration files in `scale/sysdep/`.
