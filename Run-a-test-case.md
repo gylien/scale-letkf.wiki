@@ -56,20 +56,57 @@ $ ./cycle_K.sh  # 'nohup ./cycle_K.sh &' for a background job
 
 The above instruction uses the regular jobs on the K computer. It is also possible to use the K computer "micro" job, so that you can see all runtime files, which may be better for debugging. To run it with the K computer "micro" job:
 
-* Re-link the configuration files
+* Re-link (or copy) the configuration files
  ```ShellSession
-$ ln -fs config/testcase_45km_4p/config.main.K_micro config.main
+$ ln -fs config/testcase_45km_4p_l36/config.main.K_micro config.main
  ```
 * Change the temporary directory to your own scratch directory in `/scratch/'.
 
  Edit `config.main`:
  ```Shell
-TMP="/scratch/hp150019/gylien/$TMPSUBDIR" # Temporary directory shared among all nodes
+TMP="/scratch/hp150019/gylien/$TMPSUBDIR"
  ```
+
 * Submit the "micro" job using another script
  ```ShellSession
-$ ./cycle_K_micro.sh  # 'nohup ./cycle_K_micro.sh &' for a background job
+$ ./cycle_K_micro.sh
  ```
 
+### Run (ensemble) forecasts
 
+* **Link or copy the configuration files for (ensemble) forecasts for the test case**
 
+ ```ShellSession
+$ ln -s config/testcase_45km_4p_l36/config.fcst .
+ ```
+
+* **Change experimental settings**
+
+ Edit `config.main`, `config.fcst`, and `config.nml.*` to change any settings.
+
+ * To change the forecast initial time, select forecast members, and change the request walltime:
+
+   In `config.fcst`:
+    ```Shell
+STIME='20130701000000'
+ETIME='20130701060000'
+MEMBERS='mean 1 2'  # This runs forecasts from ensemble mean and member #1 and #2
+CYCLE_SKIP=1
+TIME_LIMIT='00:30:00'
+    ```
+
+     It runs (ensemble) forecasts for members in `MEMBERS`, starting from `STIME` to `ETIME`, skipping every `CYCLE_SKIP` cycles.
+
+ * To change the forecast length and the output history file interval:
+   In `config.fcst`:
+    ```Shell
+FCSTLEN=21600      # Forecast length (second)
+FCSTOUT=3600       # Forecast output interval (second)
+    ```
+
+* **Submit the job**
+ ```ShellSession
+$ ./fcst_K.sh
+ ```
+
+To run (ensemble) forecasts using the K computer "micro" job, use `fcst_K_micro.sh`.
