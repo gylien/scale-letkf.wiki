@@ -1,12 +1,12 @@
 ### To compile SCALE
 
-* Set environment variables
+* **Set environment variables**
  ```ShellSession
 $ export SCALE_SYS=K
 $ export AGGRESSIVE=T
  ```
 
-* Compile SCALE-RM
+* **Compile SCALE-RM**
  ```ShellSession
 $ export SCALE_SYS=K
 $ export AGGRESSIVE=T
@@ -20,13 +20,13 @@ See [SCALE users Guide](http://scale.aics.riken.jp/doc/scale_users_guide.v5.0.0.
 
 ### To compile SCALE-LETKF
 
-* Link or copy the configuration file
+* **Link or copy the configuration file**
  ```ShellSession
 $ cd scale/letkf/scale
 $ ln -s arch/configure.user.K configure.user  # Note the file name change
  ```
 
-* Compile all LETKF programs
+* **Compile all LETKF programs**
  ```ShellSession
 $ make
  ```
