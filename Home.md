@@ -2,7 +2,7 @@
 
 ## SCALE model
 
-Scalable Computing for Advanced Library and Environment (SCALE)
+Scalable Computing for Advanced Library and Environment (SCALE) - Regional Model (RM)
 
 * [SCALE website](http://scale.aics.riken.jp/)
 * [Get source code](http://scale.aics.riken.jp/download/)
