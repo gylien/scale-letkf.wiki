@@ -18,7 +18,7 @@ It uses configuration files in `scale/sysdep/`.
 
 See [SCALE users Guide](http://scale.aics.riken.jp/doc/scale_users_guide.v5.0.0.pdf) for more details.
 
-### To compile SCALE-LETKF:
+### To compile SCALE-LETKF
 
 * Link or copy the configuration file
  ```ShellSession
