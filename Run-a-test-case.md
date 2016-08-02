@@ -22,8 +22,10 @@ $ ln -s config/testcase_45km_4p_l36/config.nml.* .
 
  * To change the ensemble size and numbers of nodes/processes used for the computation:
 
-   In 'config.main':
+   In `config.main`:
     ```Shell
+PRESET='K_rankdir'                          # 'K' or 'K_rankdir' or 'K_micro'
+
 MEMBER=10          # Ensemble size
 NNODES=44          # Number of nodes
 PPN=1              # Number of processes per node
@@ -54,23 +56,40 @@ $ ./cycle_K.sh  # 'nohup ./cycle_K.sh &' for a background job
  ```
  This script creates the K job script, submits it, and waits for its completion.
 
-The above instruction uses the regular jobs on the K computer. It is also possible to use the K computer "micro" job, so that you can see all runtime files, which may be better for debugging. To run it with the K computer "micro" job:
+The above instruction uses the regular job on the K computer, with the rank-directory enabled. It is also possible to use the regular job using a global disk (i.e., rank-directory disabled), or to use the K computer "micro" job. In a "micro" job, you can see all runtime files, which may be better for debugging.
 
-* Re-link (or copy) the configuration files
- ```ShellSession
-$ ln -fs config/testcase_45km_4p_l36/config.main.K_micro config.main
- ```
-* Change the temporary directory to your own scratch directory in `/scratch/'.
+* **Run with a global disk**
+ * Change the `$PRESET` setting:
 
- Edit `config.main`:
- ```Shell
-TMP="/scratch/hp150019/gylien/$TMPSUBDIR"
- ```
+   Edit `config.main`:
+    ```Shell
+PRESET='K'
+    ```
 
-* Submit the "micro" job using another script
- ```ShellSession
+ * Also submit the job by:
+    ```ShellSession
+$ ./cycle_K.sh
+    ```
+* **Run with a "micro" job**
+
+ * Change the `$PRESET` setting:
+
+   Edit `config.main`:
+    ```Shell
+PRESET='K_micro'  # for a "micro" job
+    ```
+
+ * Also change the temporary directory to your own scratch directory under `/scratch/`:
+
+   Edit `config.main`:
+    ```Shell
+TMP="/scratch/<your group name>/<your id>/$TMPSUBDIR"
+    ```
+
+ * Submit the "micro" job using another script
+    ```ShellSession
 $ ./cycle_K_micro.sh
- ```
+    ```
 
 ### Run (ensemble) forecasts
 
@@ -109,4 +128,4 @@ FCSTOUT=3600       # Forecast output interval (second)
 $ ./fcst_K.sh
  ```
 
-To run (ensemble) forecasts using the K computer "micro" job, use `fcst_K_micro.sh`.
+ To run (ensemble) forecasts using the K computer "micro" job, use `fcst_K_micro.sh`.
