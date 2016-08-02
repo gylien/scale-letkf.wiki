@@ -1,4 +1,15 @@
-### To compile SCALE
+### Prepare the SCALE-LETKF submodule
+
+SCALE-LETKF is a submodule (i.e., the `letkf` sub-directory) under the SCALE repository. If you get the source code using GIT, after cloning the SCALE repository, additional commands are needed to get the submodule:
+
+```ShellSession
+$ git submodule init
+$ git submodule update
+```
+
+Then you can find the SCALE-LETKF source code under the `letkf` directory.
+
+### Compile SCALE
 
 * **Set environment variables**
  ```ShellSession
