@@ -76,7 +76,7 @@ $ ./cycle_K.sh
 
    Edit `config.main`:
     ```Shell
-PRESET='K_micro'  # for a "micro" job
+PRESET='K_micro'
     ```
 
  * Also change the temporary directory to your own scratch directory under `/scratch/`:
