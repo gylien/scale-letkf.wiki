@@ -56,6 +56,8 @@ $ ./cycle_K.sh  # 'nohup ./cycle_K.sh &' for a background job
  ```
  This script creates the K job script, submits it, and waits for its completion.
 
+Once the job successfully finishes, you can find the results in `exp/testcase_45km_4p_l36` directory (`$OUTDIR` in `config.main`).
+
 The above instruction uses the regular job on the K computer, with the rank-directory enabled. It is also possible to use the regular job using a global disk (i.e., rank-directory disabled), or to use the K computer "micro" job. In a "micro" job, you can see all runtime files, which may be better for debugging.
 
 * **Run with a global disk**
