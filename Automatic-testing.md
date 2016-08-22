@@ -1,4 +1,4 @@
-An "automatic testing" script is provided in `scale/letkf/scale/run/test.sh`, which can be used to conveniently conduct test cases can verify the results. It is useful for finding bugs whenever the code is modified.
+An "automatic testing" script is provided in `scale/letkf/scale/run/test.sh`, which can be used to conveniently conduct test cases and verify the results. It is useful for confirming the validity of the code whenever it is modified.
 
 ### Usage
 ```ShellSession
@@ -17,7 +17,7 @@ or
 $ ./test.sh -f TEST_SET_FILE  # Run multiple test cases in the same time
 ```
 ```
-TEST_SET_FILE: A multiple-line file in which every line describes a test case in a format:
+TEST_SET_FILE: A multiple-line file in which every line describes a test case in a format
                'CONFIG JOB PRESET MPI_TYPE WTIME'
 ```
 
@@ -46,19 +46,19 @@ Possible resulting statuses include:
 
 A new test case can be prepared by the following steps:
 
-* Create the configuration files
+* **Create the configuration files**
 
   * Create a new configuration file folder under `scale/letkf/scale/run/config/`. It is recommended to have the name starting with `testcase_`. 
   * Modify the parameters to make the desired test configuration. Use `<PRESET>`, `<MPI_TYPE>` variables in `config.main.*`, and `<WTIME_L>` variable in `config.$JOB`.
 
-* Run the new test case once
+* **Run the new test case once**
 
  ```ShellSession
-$ ./test.sh CONFIG JOB PRESET MPI_TYPE WTIME  # Run a single test case
+$ ./test.sh CONFIG JOB PRESET MPI_TYPE WTIME
  ```
   It is expected that the result will be `Done/Incorrect`, because no reference result has been made.
 
-* Make the current result a "reference result" for future tests.
+* **Make the current result a "reference result" for future tests**
   * Go to the output directory:
 
     ```ShellSession
@@ -74,7 +74,7 @@ $ mkdir results
   * Move the current result into the `results` subdirectory:
 
     ```ShellSession
-$ mv YYYYMMDDHHMMSS results
+$ mv YYYYMMDDHHMMSS results  # Move everything from the second cycle
     ```
 
   In future tests, if the same results are obtained, it will show `Correct` in the result.
