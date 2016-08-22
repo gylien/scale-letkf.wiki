@@ -16,3 +16,5 @@ Scalable Computing for Advanced Library and Environment (SCALE) - Regional Model
 ## [[Run a test case]]
 
 ## [Post-processing](https://github.com/gylien/metscripts/wiki/Post-processing-tools-for-SCALE-LETKF)
+
+## [[Automatic testing]]
