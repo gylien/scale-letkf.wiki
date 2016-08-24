@@ -74,7 +74,7 @@ $ mkdir results
   * Move the current result into the `results` subdirectory:
 
     ```ShellSession
-$ mv YYYYMMDDHHMMSS results  # Move everything from the second cycle
+$ mv YYYYMMDDHHMMSS results  # Move everything after the second cycle
     ```
 
   In future tests, if the same results are obtained, it will show `Correct` in the result.
