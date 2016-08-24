@@ -71,7 +71,7 @@ $ cd $OUTDIR
 $ mkdir results
     ```
 
-  * Move the current result into the `results` subdirectory:
+  * Move the current result into the `results` subdirectory (move everything after the second cycle, but need to keep the initial condition data):
 
     ```ShellSession
 $ mv YYYYMMDDHHMMSS results  # Move everything after the second cycle
