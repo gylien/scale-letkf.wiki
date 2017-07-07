@@ -54,7 +54,7 @@ A new test case can be prepared by the following steps:
 * **Run the new test case once**
 
  ```ShellSession
-$ ./test.sh CONFIG JOB PRESET MPI_TYPE WTIME
+ $ ./test.sh CONFIG JOB PRESET MPI_TYPE WTIME
  ```
   It is expected that the result will be `Done/Incorrect`, because no reference result has been made.
 
@@ -62,19 +62,19 @@ $ ./test.sh CONFIG JOB PRESET MPI_TYPE WTIME
   * Go to the output directory:
 
     ```ShellSession
-$ cd $OUTDIR
+    $ cd $OUTDIR
     ```
 
   * Create the 'results' subdirectory:
 
     ```ShellSession
-$ mkdir results
+    $ mkdir results
     ```
 
   * Move the current result into the `results` subdirectory (move everything after the second cycle, but need to keep the initial condition data):
 
     ```ShellSession
-$ mv YYYYMMDDHHMMSS results  # Move everything after the second cycle
+    $ mv YYYYMMDDHHMMSS results  # Move everything after the second cycle
     ```
 
   In future tests, if the same results are obtained, it will show `Correct` in the result.
