@@ -9,8 +9,8 @@ This instruction assumes the use of K computer.
  This run the test case "testcase_45km_4p_l36".
  ```ShellSession
  $ cd scale/letkf/scale/run
- $ ln -s config/testcase_45km_4p_l36/config.main.K config.main  # Note the file name change
- $ ln -s config/testcase_45km_4p_l36/config.cycle .
+ $ cp config/testcase_45km_4p_l36/config.main.K config.main  # Note the file name change
+ $ cp config/testcase_45km_4p_l36/config.cycle .
  $ ln -s config/testcase_45km_4p_l36/config.nml.* .
  ```
 
@@ -98,7 +98,7 @@ The above instruction uses the regular job on the K computer, with the rank-dire
 * **Link or copy the configuration files for (ensemble) forecasts for the test case**
 
  ```ShellSession
- $ ln -s config/testcase_45km_4p_l36/config.fcst .
+ $ cp config/testcase_45km_4p_l36/config.fcst .
  ```
 
 * **Change experimental settings**
