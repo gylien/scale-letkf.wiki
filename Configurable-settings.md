@@ -12,6 +12,6 @@ The following files contain the configurable settings for experiments. All of th
 | [[config.nml.scale\|Use of namelist files of the SCALE model]] | Namelist for **scale-rm** | Fortran namelist | ✔ | ✔ |
 | [[config.nml.scale_user\|List of variables in config.nml.scale_user]] | Namelist for user-customized **scale-rm** <br>(only effective when using a customized SCALE version for LETKF) | Fortran namelist | ✔ | ✔ |
 | [[config.nml.obsope\|List of variables in config.nml.obsope]] | Namelist for **obsope** <br>(only effective when using a separate observation operator) | Fortran namelist | ✔ |  |
-| [[config.nml.letkf\|List of variables in config.nml.lektf]] | Namelist for **letkf** | Fortran namelist | ✔ |  |
+| [[config.nml.letkf\|List of variables in config.nml.letkf]] | Namelist for **letkf** | Fortran namelist | ✔ |  |
 
 
