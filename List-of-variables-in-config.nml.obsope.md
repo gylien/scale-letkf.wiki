@@ -1,0 +1,1 @@
+List of variables in config.nml.obsope
