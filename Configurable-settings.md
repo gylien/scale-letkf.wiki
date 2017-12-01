@@ -1,6 +1,6 @@
 The following files contain the configurable settings for experiments. All of them are located in `letkf/scale/run` directory.
 
-| Configuration file | Note | Type | Used in DA <br>("cycle") jobs | Used in forecast <br>("fcst") jobs |
+| Configuration file | Note | Type | Used in _cycle_ jobs | Used in _fcst_ jobs |
 | --- | --- | --- | --- | --- |
 | [[config.main\|List of variables in config.main]] | Main configuration file | Bash | ✔ | ✔ |
 | [[config.cycle\|List of variables in config.cycle]] | Configurations for **cycle** jobs | Bash | ✔ |  |
