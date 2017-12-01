@@ -1,1 +1,0 @@
-List of variables in config.nml.ensmodel
