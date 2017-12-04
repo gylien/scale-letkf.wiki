@@ -2,5 +2,5 @@
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| MODEL | 'scale-rm' |  |
-| VERIFY_COORD | .false. |  |
+| <sub>MODEL</sub> | <sub>'scale-rm' | <sub>XXX</sub> |
+| <sub>VERIFY_COORD</sub> | <sub>.false.</sub> | <sub></sub> |
