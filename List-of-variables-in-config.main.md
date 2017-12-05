@@ -1,15 +1,21 @@
 
 
+### Main settings for SCALE-LETKF scripts
+
 | Variable | Default value | Explanation |
 | --- | --- | --- |
 | PRESET |  | 'K' or 'K_rankdir' or 'K_micro'
+
+### Main settings for SCALE-LETKF scripts
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
 | DIR |  | Root directory of the SCALE-LETKF
 | DDIR |  | Root directory of the test suite
-| INDIR |  | Directory for SCALE-LETKF input (default: $OUTDIR)
+| INDIR |  $OUTDIR | Directory for SCALE-LETKF input 
 | OUTDIR |  | Directory for SCALE-LETKF output
+
+### Location of model/data files
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
@@ -25,10 +31,12 @@
 | DATA_ADDINFL |  | Directory of the additive inflation files
 | OBS |  | Observation data in LETKF observation format
 
+### model/data file options
+
 | Variable | Default value | Explanation |
 | --- | --- | --- |
 | PNETCDF |  | 0: Do not use PnetCDF<br>1: Use PnetCDF
-| PNETCDF_BDY_SCALE |  | Use PNETCDF I/O for the parent domain SCALE data? (default: $PNETCDF)<br>0: Do not use PnetCDF<br>1: Use PnetCDF
+| PNETCDF_BDY_SCALE |  $PNETCDF | Use PNETCDF I/O for the parent domain SCALE data? <br>0: Do not use PnetCDF<br>1: Use PnetCDF
 | DET_RUN |  | 0: Disable the deterministic run<br>1: Enable  the deterministic run
 | TOPO_FORMAT |  | 'prep': Use prepared topo files in $DATA_TOPO<br>'GTOPO30' (requires compatible 'config.nml.scale_pp')<br>'DEM50M'  (requires compatible 'config.nml.scale_pp')
 | LANDUSE_FORMAT |  | 'prep': Use prepared landuse files in $DATA_LANDUSE<br>'GLCCv2' (requires compatible 'config.nml.scale_pp')<br>'LU100M' (requires compatible 'config.nml.scale_pp')
@@ -44,12 +52,16 @@
 | LAND_INPUT |  | 0: No land input (use cycling land variables)<br>1: Update the land variables every cycle
 | LAND_FORMAT |  | 0: SCALE init files (with exactly same domain settings; do not need additional preprocessing)<br>99: From the same file as used in generating the boundary conditions ($BDY_FORMAT)
 
+### Cycling settings
+
 | Variable | Default value | Explanation |
 | --- | --- | --- |
 | WINDOW_S |  | SCALE forecast time when the assimilation window starts (second)
 | WINDOW_E |  | SCALE forecast time when the assimilation window ends (second)
 | LCYCLE |  | Length of a DA cycle (second)
 | LTIMESLOT |  | Timeslot interval for 4D-LETKF (second)
+
+### Parallelization settings
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
@@ -59,6 +71,8 @@
 | THREADS |  | Number of threads per process
 | SCALE_NP |  | Number of processes to run SCALE
 | BGJOB_INT |  | Interval of multiple background job submissions
+
+### Temporary directories to store runtime files
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
