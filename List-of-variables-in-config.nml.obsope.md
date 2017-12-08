@@ -1,9 +1,8 @@
 
-**Note:** Variables that have three asterisks (__***__) in front of their names in the following tables are those to be automatically determined by the driver scripts. They should have no assigned values and should be written as:
+**Note:** Variables that have three asterisks (__***__) in front of their names in the following tables are those to be automatically determined by the job scripts. They should have no assigned values and should be written in `config.nml.obsope` as:
 ```
 !--VARIABLE--
 ```
-in `config.nml.obsope`.
 
 ***
 
