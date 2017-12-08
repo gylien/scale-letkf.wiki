@@ -1,4 +1,12 @@
 
+**Note:** Variables that are in _**bold italic**_ in the following tables are those to be automatically determined by the driver scripts. They should have no assigned values and should be written as:
+```
+!--VARIABLE--
+```
+in `config.nml.obsope`.
+
+***
+
 ### &PARAM_ENSEMBLE
 
 | <sub>Variable</sub> | <sub>Default value</sub> | <sub>Explanation</sub> |
@@ -11,6 +19,8 @@
 
 ### &PARAM_OBSOPE
 
+| <sub>Variable</sub> | <sub>Default value</sub> | <sub>Explanation</sub> |
+| --- | --- | --- |
 | <sub>_**OBS_IN_NUM**_</sub> | <sub>1</sub> | <sub></sub> |
 | <sub>_**OBS_IN_NAME**_<br>&nbsp;&nbsp;&nbsp;(nobsfilemax)</sub> | <sub>'obs.dat'</sub> | <sub></sub> |
 | <sub>OBS_IN_FORMAT<br>&nbsp;&nbsp;&nbsp;(nobsfilemax)</sub> | <sub>1</sub> | <sub></sub> |
@@ -27,6 +37,8 @@
 
 ### &PARAM_LETKF_PRC
 
+| <sub>Variable</sub> | <sub>Default value</sub> | <sub>Explanation</sub> |
+| --- | --- | --- |
 | <sub>_**NNODES**_</sub> | <sub>1</sub> | <sub></sub> |
 | <sub>_**PPN**_</sub> | <sub>1</sub> | <sub></sub> |
 | <sub>_**MEM_NODES**_</sub> | <sub>1</sub> | <sub></sub> |
@@ -36,6 +48,8 @@
 
 ### &PARAM_LETKF_RADAR
 
+| <sub>Variable</sub> | <sub>Default value</sub> | <sub>Explanation</sub> |
+| --- | --- | --- |
 | <sub>MIN_RADAR_REF_DBZ</sub> | <sub>0.0d0</sub> | <sub>Minimum reflectivity</sub> |
 | <sub>LOW_REF_SHIFT</sub> | <sub>0.0d0</sub> | <sub></sub> |
 | <sub>RADAR_ZMAX</sub> | <sub>99.0d3</sub> | <sub>Height limit of radar data to be used</sub> |
