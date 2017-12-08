@@ -1,8 +1,9 @@
 
-The configuration files `config.nml.scale_pp`, `config.nml.scale_init`, and `config.nml.scale` are the same as those namelist files for **scale-rm_pp**, **scale-rm_init**, and **scale-rm** programs, respectively, except that some variables are to be automatically determined by the job scripts. They should have no assigned values and should be written in `config.nml.scale*` as:
+The configuration files `config.nml.scale_pp`, `config.nml.scale_init`, and `config.nml.scale` are the same as the namelist files for **scale-rm_pp**, **scale-rm_init**, and **scale-rm** programs, respectively, except that some variables are to be automatically determined by the job scripts. They should have no assigned values and should be written in `config.nml.scale*` as:
 ```
 !--VARIABLE--
 ```
+These automaticaaly determined variables are listed as follow.
 
 ***
 
