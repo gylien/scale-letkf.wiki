@@ -3,7 +3,7 @@ The configuration files `config.nml.scale_pp`, `config.nml.scale_init`, and `con
 ```
 !--VARIABLE--
 ```
-These automaticaaly determined variables are listed as follow.
+These automatically determined variables are listed as follow.
 
 ***
 
