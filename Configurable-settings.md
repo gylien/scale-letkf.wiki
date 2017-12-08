@@ -8,9 +8,9 @@ The following files contain the configurable settings for experiments. All of th
 | config.nml.ensmodel | Common namelist <br>(no need to change by users) | Fortran namelist | ✔ | ✔ |
 | [[config.nml.scale_pp\|Use of namelist files of the SCALE model]] | Namelist for **scale-rm_pp** | Fortran namelist | ✔ | ✔ |
 | [[config.nml.scale_init\|Use of namelist files of the SCALE model]] | Namelist for **scale-rm_init** | Fortran namelist | ✔ | ✔ |
-| [[config.nml.grads_boundary\|Use of namelist files of the SCALE model]] | Namelist for **scale-rm_init** with GrADS input <br>(only effective when using GrADS-format input files) | Fortran namelist | ✔ | ✔ |
+| config.nml.grads_boundary | Namelist for **scale-rm_init** with GrADS input <br>(only effective when using GrADS-format input files) | Fortran namelist | ✔ | ✔ |
 | [[config.nml.scale\|Use of namelist files of the SCALE model]] | Namelist for **scale-rm** | Fortran namelist | ✔ | ✔ |
-| [[config.nml.scale_user\|List of variables in config.nml.scale_user]] | Namelist for user-customized **scale-rm** <br>(only effective when using a customized SCALE version for LETKF) | Fortran namelist | ✔ | ✔ |
+| config.nml.scale_user | Namelist for user-customized **scale-rm** <br>(only effective when using a customized SCALE version for LETKF) | Fortran namelist | ✔ | ✔ |
 | [[config.nml.obsope\|List of variables in config.nml.obsope]] | Namelist for **obsope** <br>(only effective when using a separate observation operator) | Fortran namelist | ✔ |  |
 | [[config.nml.letkf\|List of variables in config.nml.letkf]] | Namelist for **letkf** | Fortran namelist | ✔ |  |
 
