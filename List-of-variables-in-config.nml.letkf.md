@@ -3,105 +3,105 @@
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| MODEL | 'scale-rm' |  |
-| VERIFY_COORD | .false. |  |
+| <sub>MODEL</sub> | <sub>'scale-rm'</sub> | <sub></sub> |
+| <sub>VERIFY_COORD</sub> | <sub>.false.</sub> | <sub></sub> |
 
 ### PARAM_ENSEMBLE
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| **!--MEMBER--** | 3 | ensemble size |
-| **!--DET_RUN--** | .false. |  |
-| DET_RUN_CYCLED | .true. |  |
+| <sub>**!--MEMBER--**</sub> | <sub>3</sub> | <sub>ensemble size</sub> |
+| <sub>**!--DET_RUN--**</sub> | <sub>.false.</sub> | <sub></sub> |
+| <sub>DET_RUN_CYCLED</sub> | <sub>.true.</sub> | <sub></sub> |
 
 ### PARAM_OBSOPE
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| **!--OBS_IN_NUM--** | 1 |  |
-| **!--OBS_IN_NAME--** (nobsfilemax) | 'obs.dat' |  |
-| OBS_IN_FORMAT (nobsfilemax) | 1 |  |
-| **!--OBSDA_RUN--** (nobsfilemax) | .true. |  |
-| **!--HISTORY_IN_BASENAME--** | 'hist.@@@@' |  |
-| **!--SLOT_START--** | 1 |  |
-| **!--SLOT_END--** | 1 |  |
-| **!--SLOT_BASE--** | 1 |  |
-| **!--SLOT_TINTERVAL--** | 3600.0d0 |  |
+| <sub>**!--OBS_IN_NUM--**</sub> | <sub>1</sub> | <sub></sub> |
+| <sub>**!--OBS_IN_NAME--**<br>&nbsp;&nbsp;&nbsp;(nobsfilemax)</sub> | <sub>'obs.dat'</sub> | <sub></sub> |
+| <sub>OBS_IN_FORMAT<br>&nbsp;&nbsp;&nbsp;(nobsfilemax)</sub> | <sub>1</sub> | <sub></sub> |
+| <sub>**!--OBSDA_RUN--**<br>&nbsp;&nbsp;&nbsp;(nobsfilemax)</sub> | <sub>.true.</sub> | <sub></sub> |
+| <sub>**!--HISTORY_IN_BASENAME--**</sub> | <sub>'hist.@@@@'</sub> | <sub></sub> |
+| <sub>**!--SLOT_START--**</sub> | <sub>1</sub> | <sub></sub> |
+| <sub>**!--SLOT_END--**</sub> | <sub>1</sub> | <sub></sub> |
+| <sub>**!--SLOT_BASE--**</sub> | <sub>1</sub> | <sub></sub> |
+| <sub>**!--SLOT_TINTERVAL--**</sub> | <sub>3600.0d0</sub> | <sub></sub> |
 
 ### PARAM_LETKF
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| **!--OBSDA_IN--** | .false. |  |
-| **!--OBSDA_IN_BASENAME--** | 'obsda.@@@@' |  |
-| **!--GUES_IN_BASENAME--** | 'gues.@@@@' |  |
-| **!--GUES_MEAN_INOUT_BASENAME--** | '' |  |
-| **!--GUES_SPRD_OUT_BASENAME--** | '' |  |
-| **!--GUES_SPRD_OUT--** | .true. |  |
-| **!--ANAL_OUT_BASENAME--** | 'anal.@@@@' |  |
-| **!--ANAL_SPRD_OUT--** | .true. |  |
-| **!--LETKF_TOPO_IN_BASENAME--** | 'topo' | -- directly use the SCALE namelist --???? !!!!!! |
-| INFL_MUL | 1.0d0 | >  0: globally constant covariance inflation<br><= 0: use 3D inflation field from 'INFL_MUL_IN_BASENAME' file |
-| **!--INFL_MUL_ADAPTIVE--** | .false. | if true, outout adaptively estimated 3D inlfation field to 'INFL_MUL_OUT_BASENAME' file |
-| **!--INFL_MUL_IN_BASENAME--** | 'infl' |  |
-| **!--INFL_MUL_OUT_BASENAME--** | 'infl' |  |
-| **!--INFL_ADD_IN_BASENAME--** | 'addi.@@@@' |  |
-| RELAX_ALPHA_SPREAD | 0.0d0 | RTPS relaxation parameter |
-| **!--RELAX_SPREAD_OUT--** | .false. |  |
-| **!--RELAX_SPREAD_OUT_BASENAME--** | 'rtps' |  |
-| RELAX_TO_INFLATED_PRIOR | .false. | .true. : relaxation to multiplicatively inflated prior<br>.false.: relaxation to original prior |
-| GROSS_ERROR | 5.0d0 |  |
-| GROSS_ERROR_RADAR_REF | -1.0d0 | < 0: same as GROSS_ERROR |
-| GROSS_ERROR_RADAR_VR | -1.0d0 | < 0: same as GROSS_ERROR |
-| GROSS_ERROR_RADAR_PRH | -1.0d0 | < 0: same as GROSS_ERROR |
-| BOUNDARY_BUFFER_WIDTH | 0.0d0 |  |
-| POSITIVE_DEFINITE_Q | .false. |  |
-| POSITIVE_DEFINITE_QHYD | .false. |  |
-| **!--NOBS_OUT--** | .false. |  |
-| **!--NOBS_OUT_BASENAME--** | 'nobs' |  |
+| <sub>**!--OBSDA_IN--**</sub> | <sub>.false.</sub> | <sub></sub> |
+| <sub>**!--OBSDA_IN_BASENAME--**</sub> | <sub>'obsda.@@@@'</sub> | <sub></sub> |
+| <sub>**!--GUES_IN_BASENAME--**</sub> | <sub>'gues.@@@@'</sub> | <sub></sub> |
+| <sub>**!--GUES_MEAN_INOUT_BASENAME--**</sub> | <sub>''</sub> | <sub></sub> |
+| <sub>**!--GUES_SPRD_OUT_BASENAME--**</sub> | <sub>''</sub> | <sub></sub> |
+| <sub>**!--GUES_SPRD_OUT--**</sub> | <sub>.true.</sub> | <sub></sub> |
+| <sub>**!--ANAL_OUT_BASENAME--**</sub> | <sub>'anal.@@@@'</sub> | <sub></sub> |
+| <sub>**!--ANAL_SPRD_OUT--**</sub> | <sub>.true.</sub> | <sub></sub> |
+| <sub>**!--LETKF_TOPO_IN_BASENAME--**</sub> | <sub>'topo'</sub> | <sub>-- directly use the SCALE namelist --???? !!!!!!</sub> |
+| <sub>INFL_MUL</sub> | <sub>1.0d0</sub> | <sub>>  0: globally constant covariance inflation<br><= 0: use 3D inflation field from 'INFL_MUL_IN_BASENAME' file</sub> |
+| <sub>**!--INFL_MUL_ADAPTIVE--**</sub> | <sub>.false.</sub> | <sub>if true, outout adaptively estimated 3D inlfation field to 'INFL_MUL_OUT_BASENAME' file</sub> |
+| <sub>**!--INFL_MUL_IN_BASENAME--**</sub> | <sub>'infl'</sub> | <sub></sub> |
+| <sub>**!--INFL_MUL_OUT_BASENAME--**</sub> | <sub>'infl'</sub> | <sub></sub> |
+| <sub>**!--INFL_ADD_IN_BASENAME--**</sub> | <sub>'addi.@@@@'</sub> | <sub></sub> |
+| <sub>RELAX_ALPHA_SPREAD</sub> | <sub>0.0d0</sub> | <sub>RTPS relaxation parameter</sub> |
+| <sub>**!--RELAX_SPREAD_OUT--**</sub> | <sub>.false.</sub> | <sub></sub> |
+| <sub>**!--RELAX_SPREAD_OUT_BASENAME--**</sub> | <sub>'rtps'</sub> | <sub></sub> |
+| <sub>RELAX_TO_INFLATED_PRIOR</sub> | <sub>.false.</sub> | <sub>.true. : relaxation to multiplicatively inflated prior<br>.false.: relaxation to original prior</sub> |
+| <sub>GROSS_ERROR</sub> | <sub>5.0d0</sub> | <sub></sub> |
+| <sub>GROSS_ERROR_RADAR_REF</sub> | <sub>-1.0d0</sub> | <sub>< 0: same as GROSS_ERROR</sub> |
+| <sub>GROSS_ERROR_RADAR_VR</sub> | <sub>-1.0d0</sub> | <sub>< 0: same as GROSS_ERROR</sub> |
+| <sub>GROSS_ERROR_RADAR_PRH</sub> | <sub>-1.0d0</sub> | <sub>< 0: same as GROSS_ERROR</sub> |
+| <sub>BOUNDARY_BUFFER_WIDTH</sub> | <sub>0.0d0</sub> | <sub></sub> |
+| <sub>POSITIVE_DEFINITE_Q</sub> | <sub>.false.</sub> | <sub></sub> |
+| <sub>POSITIVE_DEFINITE_QHYD</sub> | <sub>.false.</sub> | <sub></sub> |
+| <sub>**!--NOBS_OUT--**</sub> | <sub>.false.</sub> | <sub></sub> |
+| <sub>**!--NOBS_OUT_BASENAME--**</sub> | <sub>'nobs'</sub> | <sub></sub> |
 
 ### PARAM_LETKF_PRC
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| **!--NNODES--** | 1 |  |
-| **!--PPN--** | 1 |  |
-| **!--MEM_NODES--** | 1 |  |
-| **!--MEM_NP--** | 1 |  |
+| <sub>**!--NNODES--**</sub> | <sub>1</sub> | <sub></sub> |
+| <sub>**!--PPN--**</sub> | <sub>1</sub> | <sub></sub> |
+| <sub>**!--MEM_NODES--**</sub> | <sub>1</sub> | <sub></sub> |
+| <sub>**!--MEM_NP--**</sub> | <sub>1</sub> | <sub></sub> |
 
 ### PARAM_LETKF_OBS
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| HORI_LOCAL (nobtype) | (/500.0d3, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0/) |  |
-| VERT_LOCAL (nobtype) | (/ 0.4d0,   -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0,   -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, 1000.0d0, -1.0d0, -1.0d0/) |  |
-| HORI_LOCAL_RADAR_OBSNOREF | -1.0d0 | <0: same as HORI_LOCAL(22=PHARAD) |
+| <sub>HORI_LOCAL<br>&nbsp;&nbsp;&nbsp;(nobtype)</sub> | <sub>(/500.0d3, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0/)</sub> | <sub></sub> |
+| <sub>VERT_LOCAL<br>&nbsp;&nbsp;&nbsp;(nobtype)</sub> | <sub>(/ 0.4d0,   -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0,   -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, -1.0d0, 1000.0d0, -1.0d0, -1.0d0/)</sub> | <sub></sub> |
+| <sub>HORI_LOCAL_RADAR_OBSNOREF</sub> | <sub>-1.0d0</sub> | <sub><0: same as HORI_LOCAL(22=PHARAD)</sub> |
 
 ### PARAM_LETKF_MONITOR
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| DEPARTURE_STAT | .true. |  |
-| DEPARTURE_STAT_RADAR | .false. |  |
-| **!--OBSDEP_OUT--** | .true. |  |
-| **!--OBSDEP_OUT_BASENAME--** | 'obsdep' |  |
+| <sub>DEPARTURE_STAT</sub> | <sub>.true.</sub> | <sub></sub> |
+| <sub>DEPARTURE_STAT_RADAR</sub> | <sub>.false.</sub> | <sub></sub> |
+| <sub>**!--OBSDEP_OUT--**</sub> | <sub>.true.</sub> | <sub></sub> |
+| <sub>**!--OBSDEP_OUT_BASENAME--**</sub> | <sub>'obsdep'</sub> | <sub></sub> |
 
 ### PARAM_LETKF_RADAR
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| USE_OBSERR_RADAR_REF | .false. |  |
-| USE_OBSERR_RADAR_VR | .false. |  |
-| RADAR_REF_THRES_DBZ | 15.0d0 | Threshold of rain/no rain |
-| MIN_RADAR_REF_MEMBER | 1 | Ensemble members with reflectivity greather than RADAR_REF_THRES_DBZ |
-| MIN_RADAR_REF_MEMBER_OBSREF | 1 | Ensemble members with |
-| MIN_RADAR_REF_DBZ | 0.0d0 | Minimum reflectivity |
-| LOW_REF_SHIFT | 0.0d0 |  |
-| RADAR_ZMAX | 99.0d3 | Height limit of radar data to be used |
+| <sub>USE_OBSERR_RADAR_REF</sub> | <sub>.false.</sub> | <sub></sub> |
+| <sub>USE_OBSERR_RADAR_VR</sub> | <sub>.false.</sub> | <sub></sub> |
+| <sub>RADAR_REF_THRES_DBZ</sub> | <sub>15.0d0</sub> | <sub>Threshold of rain/no rain</sub> |
+| <sub>MIN_RADAR_REF_MEMBER</sub> | <sub>1</sub> | <sub>Ensemble members with reflectivity greather than RADAR_REF_THRES_DBZ</sub> |
+| <sub>MIN_RADAR_REF_MEMBER_OBSREF</sub> | <sub>1</sub> | <sub>Ensemble members with</sub> |
+| <sub>MIN_RADAR_REF_DBZ</sub> | <sub>0.0d0</sub> | <sub>Minimum reflectivity</sub> |
+| <sub>LOW_REF_SHIFT</sub> | <sub>0.0d0</sub> | <sub></sub> |
+| <sub>RADAR_ZMAX</sub> | <sub>99.0d3</sub> | <sub>Height limit of radar data to be used</sub> |
 
 ### PARAM_OBS_ERROR
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| OBSERR_RADAR_REF | 5.0d0 |  |
-| OBSERR_RADAR_VR | 3.0d0 |  |
+| <sub>OBSERR_RADAR_REF</sub> | <sub>5.0d0</sub> | <sub></sub> |
+| <sub>OBSERR_RADAR_VR</sub> | <sub>3.0d0</sub> | <sub></sub> |
