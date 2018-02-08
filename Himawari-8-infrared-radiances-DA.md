@@ -26,5 +26,5 @@ This format for Himawari-8 (as of 02/08/2018) consists of the following 16 singl
 | LON | longitude |
 | LAT | latitude |
 | bands 7–16 | IR radiance observations (K) from band 7 to band 16 (10 IR bands)|
-| STD | (optional) standard deviation at band 13 if one did any super-ob (see Okamoto 2017QJRMS)|
+| STD | (optional) standard deviation at band 13 if one did any super-ob (this can be used for the inhomogeneity QC; see Okamoto 2017QJRMS)|
 | DIF | (optional) time difference for 4D-LETKF |
