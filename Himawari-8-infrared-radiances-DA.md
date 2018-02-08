@@ -13,4 +13,7 @@ Another way of preparing a lat-lon coordinate Himawari-8 observation is to obtai
 **Converting to the LETKF format**
 
 We need to convert a lat-lon observation file to the so-called LETKF observation format.
-$ aa
+```ShellSession
+a
+
+a
