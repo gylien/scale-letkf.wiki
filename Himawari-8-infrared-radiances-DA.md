@@ -13,7 +13,7 @@ Another way of preparing a lat-lon coordinate Himawari-8 observation is to obtai
 **Converting to the LETKF format**
 
 We need to convert a lat-lon observation file to the so-called LETKF observation format.
-This format for Himawari-8 (as of 02/08/2018) consists of the following 16 single-precision variables in one line of big endian sequential file:
+This format for Himawari-8 (as of 02/08/2018) consists of the following 16 single-precision variables in one line of a big endian sequential file:
 
 
 `ID, TYPE, LON, LAT, band 7–16 (10 IR bands data), STD, DIF`
