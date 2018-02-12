@@ -45,3 +45,24 @@ The Himawari-8 branch is here (named as "Him8"). Before compiling, you need to c
 After that, run the make command as usual.
 
 If you want use a different version of the RTTOV, you need to change some library names in configure.user (e.g., -lrttov11.2.0_main) as well as the main forward model program (common/scale_H08_fwd.F90).
+
+### How to run ###
+**Run a test case**
+A test case for the Himawari-8 DA is config/testcase_Him8_45km.
+
+**Namelist parameters**
+Himawari-8 namelist parameters are in config.nml.letkf (PARAM_LETKF_H08)
+
+| Name | Note | 
+| --- | --- | 
+| !--H08_NOWDATE--! | Path of RTTOV11.2 |
+| !--H08_RTTOV_COEF_PATH--! | Himawari-8 compile flag (should be "T") |
+| H08_OBS_STD ||
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
