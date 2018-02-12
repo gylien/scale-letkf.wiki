@@ -31,7 +31,17 @@ This format for Himawari-8 (as of 02/08/2018) consists of the following 16 singl
 
 ### Getting the code and compile
 **Getting the SCALE-RM**
-See another test case
+
+See another test case. You need to compile the SCALE-RM before compiling the LETKF.
 
 **Getting the LETKF for Himawari-8**
-The Himawari-8 branch is here (named as "Him8"). Before compiling, you need to compile the RTTOV11.2. In addition, the RTTOV library path should be specified in a configure.user file (you may find an example in arch/configure.user.K in the Him8 branch). After making sure that a compile flag for Him8 in the configure.user file is defined at "H08=T", run the make command as usual.
+The Himawari-8 branch is here (named as "Him8"). Before compiling, you need to compile the RTTOV11.2. In addition, you need to specify the following path and flag.
+
+| Name | Note | 
+| --- | --- | 
+| DIR_RTTOV | Path of RTTOV11.2 |
+| H08 | Himawari-8 compile flag (should be "T") |
+
+After that, run the make command as usual.
+
+If you want use a different version of the RTTOV, you need to change some library names in configure.user (e.g., -lrttov11.2.0_main) as well as the main forward model program (common/scale_H08_fwd.F90).
