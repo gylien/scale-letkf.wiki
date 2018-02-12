@@ -58,11 +58,25 @@ Himawari-8 namelist parameters are in config.nml.letkf (PARAM_LETKF_H08)
 | !--H08_NOWDATE--! | Path of RTTOV11.2 |
 | !--H08_RTTOV_COEF_PATH--! | Himawari-8 compile flag (should be "T") |
 | H08_OBS_STD ||
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
+| H08_OBS_4D | |
+| H08_HOMO_QC | |
+| H08_RTTOV_CLD | |
+| H08_RTTOV_MINQ_CTOP| |
+| H08_RTTOV_CFRAC_CNST| |
+| H08_RTTOV_CFRAC | |
+| H08_LIMIT_LEV | |
+| H08_VLOCAL_CTOP| |
+| H08_RTTOV_KADD | |
+| H08_RTTOV_PROF_SHIFT| |
+| H08_BAND_USE(10)| Choose which bands will be assimilated (0: not used, 1: used)|
+| H08_NPRED| Number of predictors for variational bias correction (Not tested)|
+| H08_AOEI| Flag for Adaptive Observation Error Inflation (Zhang et al. 2016GRL; Minamide and Zhang 2017MWR)|
+| H08_BIAS_SIMPLE| Flag for simple bias correction (Subtract prescribed constants from H08_BIAS_CLEAR & H08_BIAS_CLOUD)|
+| H08_CLDERR_SIMPLE| Flag for simple cloud-dependent observation error by using the cloud parameter (CA, see Okamoto et al. (2014QJRMS))|
+| H08_CLDERR_CLEAR(10)| Clear sky observation errors |
+| H08_CLDERR_CLOUD(10)| Cloudy sky observation errors|
+| H08_BIAS_CLEAR| Clear sky bias|
+| H08_BIAS_CLOUD| Cloudy sky bias|
+| !--H08_VBC_PATH--!| |
+| H08_VBC_USE| Flag for variational bias correction (Not tested)|
+
