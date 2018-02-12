@@ -55,14 +55,14 @@ Himawari-8 namelist parameters are in config.nml.letkf (PARAM_LETKF_H08)
 
 | Name | Note | 
 | --- | --- | 
-| !--H08_NOWDATE--! | Path of RTTOV11.2 |
-| !--H08_RTTOV_COEF_PATH--! | Himawari-8 compile flag (should be "T") |
-| H08_OBS_STD ||
-| H08_OBS_4D | |
-| H08_HOMO_QC | |
-| H08_RTTOV_CLD | |
-| H08_RTTOV_MINQ_CTOP| |
-| H08_RTTOV_CFRAC_CNST| |
+| !--H08_NOWDATE--! | Replaced by src/pre_letkf_node.sh |
+| !--H08_RTTOV_COEF_PATH--! | Replaced by src/pre_letkf_node.sh |
+| H08_OBS_STD | Himawari-8 obs includes the standard deviation or not|
+| H08_OBS_4D | Himawari-8 obs includes the time difference information for the 4D-LETKF or not|
+| H08_HOMO_QC | Apply the inhomogeneity QC by using standard deviation?|
+| H08_RTTOV_CLD | Include the cloud effects on the radiance simulation?|
+| H08_RTTOV_MINQ_CTOP| Minimum mixing ratio used to diagnose the cloud top in the background|
+| H08_RTTOV_CFRAC_CNST| A threshold mixing ratio |
 | H08_RTTOV_CFRAC | |
 | H08_LIMIT_LEV | |
 | H08_VLOCAL_CTOP| |
@@ -79,4 +79,3 @@ Himawari-8 namelist parameters are in config.nml.letkf (PARAM_LETKF_H08)
 | H08_BIAS_CLOUD| Cloudy sky bias|
 | !--H08_VBC_PATH--!| |
 | H08_VBC_USE| Flag for variational bias correction (Not tested)|
-
