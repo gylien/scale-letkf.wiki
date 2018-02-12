@@ -63,11 +63,11 @@ Himawari-8 namelist parameters are in config.nml.letkf (PARAM_LETKF_H08)
 | H08_RTTOV_CLD | Include the cloud effects on the radiance simulation?|
 | H08_RTTOV_MINQ_CTOP| Minimum mixing ratio used to diagnose the cloud top in the background|
 | H08_RTTOV_CFRAC_CNST| A threshold mixing ratio |
-| H08_RTTOV_CFRAC | |
-| H08_LIMIT_LEV | |
-| H08_VLOCAL_CTOP| |
-| H08_RTTOV_KADD | |
-| H08_RTTOV_PROF_SHIFT| |
+| H08_RTTOV_CFRAC | How to diagnose cloud fraction? |
+| H08_LIMIT_LEV | Himawari-8 obs with too high sensitive height (< H08_LIMIT_LEV(hPa)) will be discarded| 
+| H08_VLOCAL_CTOP| Use the cloud top information for vertical localization?|
+| H08_RTTOV_KADD | Number of levels to be extrapolated by using climatology|
+| H08_RTTOV_PROF_SHIFT| How to connect the extrapolated layers|
 | H08_BAND_USE(10)| Choose which bands will be assimilated (0: not used, 1: used)|
 | H08_NPRED| Number of predictors for variational bias correction (Not tested)|
 | H08_AOEI| Flag for Adaptive Observation Error Inflation (Zhang et al. 2016GRL; Minamide and Zhang 2017MWR)|
