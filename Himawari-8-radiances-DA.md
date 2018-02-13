@@ -57,8 +57,8 @@ Himawari-8 namelist parameters are in config.nml.letkf (PARAM_LETKF_H08)
 
 | Name | Note | 
 | --- | --- | 
-| !--H08_NOWDATE--! | Replaced by src/pre_letkf_node.sh |
-| !--H08_RTTOV_COEF_PATH--! | Replaced by src/pre_letkf_node.sh |
+|!--H08_NOWDATE--!| Replaced by src/pre_letkf_node.sh |
+|!--H08_RTTOV_COEF_PATH--!| Replaced by src/pre_letkf_node.sh |
 | H08_OBS_STD | Himawari-8 obs includes the standard deviation or not|
 | H08_OBS_4D | Himawari-8 obs includes the time difference information for the 4D-LETKF or not|
 | H08_HOMO_QC | Apply the inhomogeneity QC by using standard deviation?|
