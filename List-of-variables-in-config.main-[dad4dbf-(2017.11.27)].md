@@ -4,7 +4,8 @@
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| PRESET |  | 'K' or 'K_rankdir' or 'K_micro' |
+| PRESET |  | Pre-determined combinations of settings of several system environments<ul><li>'K': &nbsp;K computer regular (staged) job</li><li>'K_rankdir': &nbsp;K computer regular (staged) job with rank directory enabled</li><li>'K_micro': &nbsp;K computer micro job</li><li>'OFP': &nbsp;Oakforest-PACS</li><li>'Linux': &nbsp;Linux (single machine)</li><li>'Linux_torque': &nbsp;Linux cluster with a Torque job scheduling system</li></ul> |
+| MPI_TYPE |  | Type of MPI software<ul><li>'K': &nbsp;MPI on the K computer</li><li>'openmpi' &nbsp;Open MPI</li><li>'impi' &nbsp;Intel MPI</li><li>'sgimpt': &nbsp;SGI MPT</li></ul> |
 
 ***
 
@@ -12,10 +13,9 @@
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| DIR |  | Root directory of the SCALE-LETKF |
-| DDIR |  | Root directory of the test suite |
-| INDIR |  $OUTDIR | Directory for SCALE-LETKF input  |
-| OUTDIR |  | Directory for SCALE-LETKF output |
+| DIR |  | Root directory of the SCALE-LETKF source code |
+| INDIR |  $OUTDIR | SCALE-LETKF experiment directory for input data  |
+| OUTDIR |  | SCALE-LETKF experiment directory for output data |
 
 ***
 
@@ -25,14 +25,14 @@
 | --- | --- | --- |
 | SCALEDIR |  | Directory of the SCALE model |
 | DATADIR |  | Directory of the SCALE database |
-| DATA_TOPO |  | Directory of the prepared topo files |
-| DATA_LANDUSE |  | Directory of the prepared landuse files |
-| DATA_BDY_SCALE |  | Directory of the boundary data in SCALE history format (parent domain) |
-| DATA_BDY_SCALE_PREP |  | Directory of the prepared SCALE boundary files |
-| DATA_BDY_WRF |  | Directory of the boundary data in WRF format |
-| DATA_BDY_NICAM |  | Directory of the boundary data in NICAM format (not finished) |
-| DATA_BDY_GRADS |  | Directory of the boundary data in GrADS format |
-| DATA_ADDINFL |  | Directory of the additive inflation files |
+| DATA_TOPO |  $INDIR | SCALE-LETKF experiment directory with the prepared topo files (effective when $TOPO_FORMAT = 'prep')  |
+| DATA_LANDUSE |  $INDIR | SCALE-LETKF experiment directory with the prepared landuse files (effective when $LANDUSE_FORMAT = 'prep')  |
+| DATA_BDY_SCALE_PREP |  $INDIR | SCALE-LETKF experiment directory with the prepared SCALE boundary files (effective when $BDY_FORMAT = 0)  |
+| DATA_BDY_SCALE |  | Parent-domain SCALE-LETKF experiment directory for offline-nesting run (effective when $BDY_FORMAT = 1) |
+| DATA_TOPO_BDY_SCALE |  | Directory of the parent-domain topo files for offline-nesting run (effective when $BDY_FORMAT = 1) |
+| DATA_BDY_WRF |  | Directory of the boundary data in WRF format (effective when $BDY_FORMAT = 2) |
+| DATA_BDY_GRADS |  | Directory of the boundary data in GrADS format (effective when $BDY_FORMAT = 4) |
+| DATA_ADDINFL |  $INDIR | Directory of the additive inflation files (effective when $ADDINFL = 1 in config.cycle)  |
 | OBS |  | Observation data in LETKF observation format |
 
 ***
@@ -43,11 +43,11 @@
 | --- | --- | --- |
 | PNETCDF |  | 0: Do not use PnetCDF<br>1: Use PnetCDF |
 | PNETCDF_BDY_SCALE |  $PNETCDF | Use PNETCDF I/O for the parent domain SCALE data? <br>0: Do not use PnetCDF<br>1: Use PnetCDF |
-| DET_RUN |  | 0: Disable the deterministic run<br>1: Enable  the deterministic run |
-| TOPO_FORMAT |  | 'prep': Use prepared topo files in $DATA_TOPO<br>'GTOPO30' (requires compatible 'config.nml.scale_pp')<br>'DEM50M'  (requires compatible 'config.nml.scale_pp') |
+| DET_RUN |  | 0: Disable the deterministic run<br>1: Enable &nbsp;the deterministic run |
+| TOPO_FORMAT |  | 'prep': Use prepared topo files in $DATA_TOPO<br>'GTOPO30' (requires compatible 'config.nml.scale_pp')<br>'DEM50M' &nbsp;(requires compatible 'config.nml.scale_pp') |
 | LANDUSE_FORMAT |  | 'prep': Use prepared landuse files in $DATA_LANDUSE<br>'GLCCv2' (requires compatible 'config.nml.scale_pp')<br>'LU100M' (requires compatible 'config.nml.scale_pp') |
 | LANDUSE_UPDATE |  | 0: Time-invariant landuse files<br>1: Time-variant landuse files |
-| BDY_FORMAT |  | 0: SCALE boundary files (with exactly same domain settings; do not need additional preprocessing)<br>1: SCALE history (requires compatible 'config.nml.scale_init')<br>2: WRF           (requires compatible 'config.nml.scale_init')<br>3: NICAM         (requires compatible 'config.nml.scale_init')<br>4: GrADS         (requires compatible 'config.nml.scale_init') |
+| BDY_FORMAT |  | 0: SCALE boundary files (with exactly same domain settings; do not need additional preprocessing)<br>1: SCALE history (requires compatible 'config.nml.scale_init')<br>2: WRF &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (requires compatible 'config.nml.scale_init')<br>3: NICAM &nbsp; &nbsp; &nbsp; &nbsp; (requires compatible 'config.nml.scale_init')<br>4: GrADS &nbsp; &nbsp; &nbsp; &nbsp; (requires compatible 'config.nml.scale_init') |
 | BDY_SINGLE_FILE |  | 0: Length of a boundary file = $BDYCYCLE_INT (e.g., files made by data assimilation cycles)<br>1: Length of a boundary file is long enough so that only a single boundary file is used for each forecast |
 | BDY_SCALE_DIR |  | Directory name of the SCALE history files when $BDY_FORMAT = 1 |
 | BDY_ENS |  | 0: Fixed boundary files for all memebers<br>1: Ensemble boundary files |

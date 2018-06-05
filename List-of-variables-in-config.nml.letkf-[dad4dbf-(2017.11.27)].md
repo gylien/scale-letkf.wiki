@@ -55,8 +55,8 @@ testXXX
 | <sub>__***__ GUES_SPRD_OUT</sub> | <sub>.true.</sub> | <sub></sub> |
 | <sub>__***__ ANAL_OUT_BASENAME</sub> | <sub>'anal.@@@@'</sub> | <sub></sub> |
 | <sub>__***__ ANAL_SPRD_OUT</sub> | <sub>.true.</sub> | <sub></sub> |
-| <sub>__***__ LETKF_TOPO_IN_BASENAME</sub> | <sub>'topo'</sub> | <sub>-- directly use the SCALE namelist --???? !!!!!!</sub> |
-| <sub>INFL_MUL</sub> | <sub>1.0d0</sub> | <sub>>  0: globally constant covariance inflation<br><= 0: use 3D inflation field from 'INFL_MUL_IN_BASENAME' file</sub> |
+| <sub>__***__ LETKF_TOPO_IN_BASENAME</sub> | <sub>'topo'</sub> | <sub></sub> |
+| <sub>INFL_MUL</sub> | <sub>1.0d0</sub> | <sub>> &nbsp;0: globally constant covariance inflation<br><= 0: use 3D inflation field from 'INFL_MUL_IN_BASENAME' file</sub> |
 | <sub>__***__ INFL_MUL_ADAPTIVE</sub> | <sub>.false.</sub> | <sub>if true, outout adaptively estimated 3D inlfation field to 'INFL_MUL_OUT_BASENAME' file</sub> |
 | <sub>__***__ INFL_MUL_IN_BASENAME</sub> | <sub>'infl'</sub> | <sub></sub> |
 | <sub>__***__ INFL_MUL_OUT_BASENAME</sub> | <sub>'infl'</sub> | <sub></sub> |
