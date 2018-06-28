@@ -27,7 +27,7 @@ $ make  # 'make -j 8' for parallel compiling using 8 threads
 
 It uses configuration files in `scale/sysdep/`.
 
-See [SCALE users Guide](http://r-ccs-climate.riken.jp/scale/doc/scale_users_guide.v5.0.0.pdf) for more details.
+See [SCALE users Guide](http://r-ccs-climate.riken.jp/scale/doc/scale_users_guide.v5.2.5.pdf) for more details.
 
 ### To compile SCALE-LETKF
 
