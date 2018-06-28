@@ -4,13 +4,13 @@
 
 [Scalable Computing for Advanced Library and Environment (SCALE)](http://r-ccs-climate.riken.jp/scale/) - Regional Model (RM)
 
-* [Get source code](http://scale.aics.riken.jp/download/)  
+* [Get source code](http://r-ccs-climate.riken.jp/scale/download/)  
   A specialized version of the SCALE code (which cannot be download from the SCALE website) needs to be used for some functions in the SCALE-LETKF, such as the selective land and ocean variable update.
 
-* [Documentation](http://scale.aics.riken.jp/doc/)  
+* [Documentation](http://r-ccs-climate.riken.jp/scale/doc/)  
   Model description and user guide.
 
-* [Data files (topo/landuse)](http://scale.aics.riken.jp/download/scale_database.tar.gz)
+* [Data files (topo/landuse)](http://r-ccs-climate.riken.jp/scale/download/scale_database.tar.gz)
 
 ## [[Compile]]
 
