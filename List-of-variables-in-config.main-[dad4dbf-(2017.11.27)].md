@@ -31,14 +31,14 @@
 | DATA_BDY_SCALE_PREP |  $INDIR | SCALE-LETKF experiment directory under which prepared SCALE boundary files exist<br>(effective only when $BDY_FORMAT = 0)  |
 | DATA_BDY_SCALE |  | Parent domain's SCALE-LETKF experiment directory for boundary data<br>(effective only when $BDY_FORMAT = 1: offline-nesting run) |
 | DATA_TOPO_BDY_SCALE |  | Directory of the parent domain's topo files<br>(effective only when $BDY_FORMAT = 1: offline-nesting run) |
-| DATA_BDY_WRF |  | Directory of boundary data in WRF format<br>(effective only when $BDY_FORMAT = 2) |
-| DATA_BDY_GRADS |  | Directory of boundary data in GrADS format<br>(effective only when $BDY_FORMAT = 4) |
+| DATA_BDY_WRF |  | Directory of boundary data in WRF format; see [[File naming convention of data directories]]<br>(effective only when $BDY_FORMAT = 2) |
+| DATA_BDY_GRADS |  | Directory of boundary data in GrADS format; see [[File naming convention of data directories]]<br>(effective only when $BDY_FORMAT = 4) |
 | DATA_ADDINFL |  $INDIR | Directory of additive inflation files<br>(effective only when $ADDINFL = 1 in config.cycle)  |
 | OBS |  | Directory of observation data in LETKF observation format |
 
 ***
 
-### model/data file options
+### Model/data file options
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
@@ -53,7 +53,7 @@
 | BDY_SCALE_DIR |  'hist' | Sub-directory name of the SCALE history files in the parent domain's SCALE-LETKF experiment directory<br>(effective only when $BDY_FORMAT = 1: offline-nesting run)<br> |
 | BDY_MEAN |  'mean' | Sub-directory name representing the ensemble mean in the boundary data directory<br> |
 | BDY_ENS |  0 | Use ensemble boundary conditions?<ul><li>0: &nbsp;No - Use a fixed boundary condition (under $BDY_MEAN) for all memebers</li><li>1: &nbsp;Yes - Use ensemble boundary conditions</li></ul> |
-| BDY_ROTATING |  0 | Use different series of boundary data for different cycles?<ul><li>0: &nbsp;No - Use the same series of boundary data files for all cycles</li><li>1: &nbsp;Yes - Use different series of boundary data files (which can overlap in time) for different cycles</li></ul><br>I would also like note that the directory structure in the DATA_BDY_WRF or DATA_BDY_GRADS directory is different when you change the BDY_ROTATING setting.<br>With BDY_ROTATING=0, it is like:<br>{DATA_BDY_WRF or DATA_BDY_GRADS}<member>/...<br>but with BDY_ROTATING=1, it is like:<br>{DATA_BDY_WRF or DATA_BDY_GRADS}/YYYYMMDDhhmmss/<member>/...<br>Namely, there is one additional directory level indicating the time of cycles when BDY_ROTATING=1, in order to allow using different series of the boundary data for different cycles. |
+| BDY_ROTATING |  0 | Use different series of boundary data for different cycles?<ul><li>0: &nbsp;No - Use the same series of boundary data files for all cycles</li><li>1: &nbsp;Yes - Use different series of boundary data files (which can overlap in time) for different cycles</li></ul>Note that this setting affects the file naming convention in the $DATA_BDY_* boundary data directory; see [[File naming convention of data directories]]<br> |
 | ENABLE_PARAM_USER |  0 | 0: Do not enable the 'PARAM_USER' section of the SCALE namelist<br>1: Enable the 'PARAM_USER' section of the SCALE namelist (require 'config.nml.scale_user' and customized version of SCALE)<br> |
 | OCEAN_INPUT |  0 | 0: No ocean input (use cycling ocean variables)<br>1: Update the ocean variables every cycle<br> |
 | OCEAN_FORMAT |  99 | 0: SCALE init files (with exactly same domain settings; do not need additional preprocessing)<br>99: From the same file as used in generating the boundary conditions ($BDY_FORMAT)<br> |
