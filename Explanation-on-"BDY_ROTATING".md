@@ -1,0 +1,1 @@
+Explanation on "BDY_ROTATING"
