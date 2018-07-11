@@ -4,8 +4,8 @@
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| PRESET |  | Pre-determined combinations of settings of several system environments<ul><li>'K': &nbsp;K computer regular (staged) job</li><li>'K_rankdir': &nbsp;K computer regular (staged) job with rank directory enabled</li><li>'K_micro': &nbsp;K computer micro job</li><li>'OFP': &nbsp;Oakforest-PACS</li><li>'Linux': &nbsp;Linux (single machine)</li><li>'Linux_torque': &nbsp;Linux cluster with a Torque job scheduling system</li></ul> |
-| MPI_TYPE |  | Type of MPI software<ul><li>'K': &nbsp;MPI on the K computer</li><li>'openmpi' &nbsp;Open MPI</li><li>'impi' &nbsp;Intel MPI</li><li>'sgimpt': &nbsp;SGI MPT</li></ul> |
+| PRESET |  | Pre-determined combination of settings for particular system environments<ul><li>'K': &nbsp;K computer regular (staged) job</li><li>'K_rankdir': &nbsp;K computer regular (staged) job with the rank directory enabled</li><li>'K_micro': &nbsp;K computer micro job</li><li>'OFP': &nbsp;Oakforest-PACS</li><li>'Linux': &nbsp;Linux (single machine)</li><li>'Linux_torque': &nbsp;Linux cluster with a Torque job scheduling system</li></ul> |
+| MPI_TYPE |  | Type of MPI software<ul><li>'K': &nbsp;FUJITSU MPI on the K computer</li><li>'openmpi' &nbsp;Open MPI</li><li>'impi' &nbsp;Intel MPI</li><li>'sgimpt': &nbsp;SGI MPT</li></ul> |
 
 ***
 
@@ -23,17 +23,17 @@
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| SCALEDIR |  | Directory of the SCALE model |
+| SCALEDIR |  | Directory of the SCALE model source code |
 | DATADIR |  | Directory of the SCALE database |
-| DATA_TOPO |  $INDIR | SCALE-LETKF experiment directory with the prepared topo files (effective when $TOPO_FORMAT = 'prep')  |
-| DATA_LANDUSE |  $INDIR | SCALE-LETKF experiment directory with the prepared landuse files (effective when $LANDUSE_FORMAT = 'prep')  |
-| DATA_BDY_SCALE_PREP |  $INDIR | SCALE-LETKF experiment directory with the prepared SCALE boundary files (effective when $BDY_FORMAT = 0)  |
-| DATA_BDY_SCALE |  | Parent-domain SCALE-LETKF experiment directory for offline-nesting run (effective when $BDY_FORMAT = 1) |
-| DATA_TOPO_BDY_SCALE |  | Directory of the parent-domain topo files for offline-nesting run (effective when $BDY_FORMAT = 1) |
-| DATA_BDY_WRF |  | Directory of the boundary data in WRF format (effective when $BDY_FORMAT = 2) |
-| DATA_BDY_GRADS |  | Directory of the boundary data in GrADS format (effective when $BDY_FORMAT = 4) |
-| DATA_ADDINFL |  $INDIR | Directory of the additive inflation files (effective when $ADDINFL = 1 in config.cycle)  |
-| OBS |  | Observation data in LETKF observation format |
+| DATA_TOPO |  $INDIR | SCALE-LETKF experiment directory under which prepared topo files exist<br>(effective only when $TOPO_FORMAT = 'prep')  |
+| DATA_LANDUSE |  $INDIR | SCALE-LETKF experiment directory under which prepared landuse files exist<br>(effective only when $LANDUSE_FORMAT = 'prep')  |
+| DATA_BDY_SCALE_PREP |  $INDIR | SCALE-LETKF experiment directory under which prepared SCALE boundary files exist<br>(effective only when $BDY_FORMAT = 0)  |
+| DATA_BDY_SCALE |  | Parent domain's SCALE-LETKF experiment directory<br>(effective only when $BDY_FORMAT = 1: offline-nesting run) |
+| DATA_TOPO_BDY_SCALE |  | Directory of the parent domain's topo files<br>(effective only when $BDY_FORMAT = 1: offline-nesting run) |
+| DATA_BDY_WRF |  | Directory of boundary data in WRF format (effective only when $BDY_FORMAT = 2) |
+| DATA_BDY_GRADS |  | Directory of boundary data in GrADS format (effective only when $BDY_FORMAT = 4) |
+| DATA_ADDINFL |  $INDIR | Directory of the additive inflation files<br>(effective only when $ADDINFL = 1 in config.cycle)  |
+| OBS |  | Directory of observation data in LETKF observation format |
 
 ***
 
