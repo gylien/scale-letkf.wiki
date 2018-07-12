@@ -4,32 +4,38 @@
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| ADAPTINFL |  | Adaptive inflation<br>0: OFF<br>1: ON, using inflation parameter 1 cycle &nbsp;ago as prior<br>2: ON, using inflation parameter 2 cycles ago as prior |
-| ADDINFL |  | Additive inflation<br>0: OFF<br>1: ON |
+| STIME |  | Forecast start time of the first cycle in the job (format: YYYYMMDDhhmmss) |
+| ETIME |  | Forecast start time of the last cycle in the job (format: YYYYMMDDhhmmss)<br>(final analysis time: $ETIME + $LCYCLE) |
+| CONF_MODE |  'dynamic' | Method to generate namelist files for each model/DA program<ul><li>'dynamic': &nbsp;Dynamically (and parallelly) generate the namelist files during the job runtime</li><li>'static': &nbsp;Generate all static namelist files on the head node before submitting the computing job. Note that the support to various functions is limited using this mode.</li></ul> |
+| TIME_LIMIT |  | The requested "walltime" limit of the computing job |
 
 ***
 
-
+### General settings
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| MAKEINIT |  | 0: No<br>1: Yes |
+| MAKEINIT |  | Generate (ensemble) initial conditions as well from the boundary data?<ul><li>0: &nbsp;No - Use the existing initial condition data in $INDIR</li><li>1: &nbsp;Yes - The boundary data in the $DATA_BDY_* directory are not only used for generating boundary conditions, but the same data are also used for generating initial conditions. The results will be then saved (overwritten) to $OUTDIR after the completion of the job.</li></ul> |
+| FCSTOUT |  | Output time interval of the history files (second).<br>Note that the actual time interval in the history files is min{$LTIMESLOT (in config.main), $FCSTOUT}. |
+| ADAPTINFL |  | [NOT WELL TESTED] Enable adaptive multiplicative inflation (Miyoshi 2011 MWR)?<ul><li>0: &nbsp;No</li><li>1: &nbsp;Yes</li></ul> |
+| ADDINFL |  | Enable additive inflation?<br>(require input additive inflation data in $DATA_ADDINFL)<ul><li>0: &nbsp;No</li><li>1: &nbsp;Yes</li></ul> |
 
 ***
 
-### Diagnostic output settings
+### Completeness of output files
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| OUT_OPT |  | 1: &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp;o<br>2: &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o<br>3: &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; o<br>4: &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o<br>5: &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; * &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; * = every $OUT_CYCLE_SKIP cycles and the last cycle<br>6: &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; ** &nbsp; &nbsp; &nbsp;o &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ** = only the last cycle<br>7: &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; ** |
-| TOPOOUT_OPT |  | 1: &nbsp; o<br>2: &nbsp; (none) |
-| LANDUSEOUT_OPT |  | 1: &nbsp; o<br>2: &nbsp; (none) |
-| BDYOUT_OPT |  | 1: &nbsp; o &nbsp; &nbsp;o<br>2: &nbsp; o<br>3: &nbsp; (none) |
-| OBSOUT_OPT |  | 1: &nbsp; o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp;(not implemented yet)<br>2: &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp;(not implemented yet)<br>3: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; o<br>4: &nbsp; (none) |
-| LOG_OPT |  | 1: &nbsp; o &nbsp; &nbsp;o &nbsp; &nbsp; &nbsp; o &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp;o<br>2: &nbsp; o &nbsp; &nbsp;o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp;o<br>3: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp;o<br>4: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp;o<br>5: &nbsp; (none) |
-| LOG_TYPE |  | 1: &nbsp; Only save the log file from the head process<br>2: &nbsp; Save all log files<br>3: &nbsp; Save all log files in an archive file<br>4: &nbsp; Save all log files in a compressed archive file |
-| SPRD_OUT |  | 0: No<br>1: Yes |
-| RTPS_INFL_OUT |  | 0: No<br>1: Yes |
-| NOBS_OUT |  | 0: No<br>1: Yes |
+| OUT_OPT |  | Level of completeness of guess/analysis/history files<br><pre> &nbsp; &nbsp; anal &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;gues &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;hist<br>-- &nbsp; mean/ members mean/ members mean members<br>-- &nbsp; sprd &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;sprd<br>1: &nbsp; o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp;o<br>2: &nbsp; o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o<br>3: &nbsp; o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o &nbsp; &nbsp; o<br>4: &nbsp; o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp; o<br>5: &nbsp; o &nbsp; &nbsp; # &nbsp; &nbsp; &nbsp; o<br>6: &nbsp; o &nbsp; &nbsp; ## &nbsp; &nbsp; &nbsp;o<br>7: &nbsp; o &nbsp; &nbsp; ##<br># = every $OUT_CYCLE_SKIP cycles and the<br>last cycle<br>## = only the last cycle</pre> |
+| OUT_CYCLE_SKIP |  | Interval of cycles when the analysis ensemble members are output<br>(effective only when $OUT_OPT = 5) |
+| TOPOOUT_OPT |  | Level of completeness of topography files<br><pre>-- &nbsp; topo<br>1: &nbsp; o<br>2: &nbsp; (none)</pre> |
+| LANDUSEOUT_OPT |  | Level of completeness of land-use files<br><pre>-- &nbsp; landuse<br>1: &nbsp; o<br>2: &nbsp; (none)</pre> |
+| BDYOUT_OPT |  | Level of completeness of SCALE boundary files<br><pre> &nbsp; &nbsp; bdy<br>-- &nbsp; mean members<br>1: &nbsp; o &nbsp; &nbsp;o<br>2: &nbsp; o<br>3: &nbsp; (none)</pre> |
+| OBSOUT_OPT |  | Level of completeness of observation-space dagnostic files<br><pre>-- &nbsp; obsgues# obsanal# obsdep<br>1: &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp;o &nbsp; &nbsp; &nbsp; &nbsp;o<br>2: &nbsp; o &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; o<br>3: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; o<br>4: &nbsp; (none)<br># = [NOT IMPLEMENTED]</pre> |
+| LOG_OPT |  | Level of completeness of log files of each program<br><pre> &nbsp; &nbsp; topo landuse bdy scale obsope letkf<br>-- &nbsp; log &nbsp;log &nbsp; &nbsp; log log &nbsp; log &nbsp; &nbsp;log<br>1-2: o &nbsp; &nbsp;o &nbsp; &nbsp; &nbsp; o &nbsp; o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp;o<br>3: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;o &nbsp; &nbsp; o &nbsp; &nbsp; &nbsp;o<br>4: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;o &nbsp; &nbsp; &nbsp;o<br>5: &nbsp; (none)</pre> |
+| LOG_TYPE |  | Completeness of log file output and the way of saving them<ul><li>1: &nbsp;Only save the log file from the head computing process</li><li>2: &nbsp;Save all log files from all MPI processes</li><li>3: &nbsp;Save all log files from all MPI processes in an archive file (\*.tar)</li><li>4: &nbsp;Save all log files from all MPI processes in a compressed archive file (\*.tar.gz)</li></ul> |
+| SPRD_OUT |  | Output the ensemble spread file?<ul><li>0: &nbsp;No</li><li>1: &nbsp;Yes</li></ul> |
+| RTPS_INFL_OUT |  | Output the equivalent multiplicative inflation field when using RTPS inflation?<ul><li>0: &nbsp;No</li><li>1: &nbsp;Yes</li></ul> |
+| NOBS_OUT |  | Output the observation number field when using observation number limit?<ul><li>0: &nbsp;No</li><li>1: &nbsp;Yes</li></ul> |
 
 ***

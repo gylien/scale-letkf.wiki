@@ -14,7 +14,7 @@
 | Variable | Default value | Explanation |
 | --- | --- | --- |
 | DIR |  | Root directory of the SCALE-LETKF source code |
-| INDIR |  $OUTDIR | SCALE-LETKF experiment directory for input data  |
+| INDIR |  $OUTDIR | SCALE-LETKF experiment directory for input data<br>(The initial condition data need to exist in this directory unless $MAKEINIT = 1 in config.cycle or config.fcst)<br> |
 | OUTDIR |  | SCALE-LETKF experiment directory for output data |
 
 ***
