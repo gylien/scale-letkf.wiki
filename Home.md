@@ -16,6 +16,10 @@
 
 ## [[Run a test case]]
 
+## [[Configurable settings]]
+
+Explanation of configurable settings in bash scripts and in Fortran namelists
+
 ## [Post-processing](https://github.com/gylien/metscripts/wiki/Post-processing-tools-for-SCALE-LETKF)
 
 ## [[Automatic testing]]
