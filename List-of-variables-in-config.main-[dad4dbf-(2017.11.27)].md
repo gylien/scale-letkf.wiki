@@ -5,12 +5,11 @@
 | Variable | Default value | Explanation |
 | --- | --- | --- |
 | PRESET |  | Pre-determined combination of settings for particular system environments<ul><li>'K': &nbsp;K computer regular (staged) job</li><li>'K_rankdir': &nbsp;K computer regular (staged) job with the rank directory enabled</li><li>'K_micro': &nbsp;K computer micro job</li><li>'OFP': &nbsp;Oakforest-PACS</li><li>'Linux': &nbsp;Linux (single machine)</li><li>'Linux_torque': &nbsp;Linux cluster with a Torque job scheduling system</li></ul> |
-| MPI_TYPE |  | Type of MPI software<ul><li>'K': &nbsp;FUJITSU MPI on the K computer</li><li>'openmpi' &nbsp;Open MPI</li><li>'impi' &nbsp;Intel MPI</li><li>'sgimpt': &nbsp;SGI MPT</li></ul> |
 | RUN_LEVEL |  0 | [SHOULD NOT SET BY USER] Level to control how many parts of the code will be run<ul><li>0: &nbsp;Run everything</li><li>1: &nbsp;Run everything but skipping detecting errors</li><li>2: &nbsp;[NOT IMPLEMENTED] Staging list files are ready; skip generating them</li><li>3: &nbsp;Staging-in has been done; skip staging</li><li>4: &nbsp;Staging-in/out is done outside this script; skiping staging</li></ul> |
 
 ***
 
-
+### Location of the root and input/output directories
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
@@ -34,7 +33,7 @@
 | DATA_BDY_WRF |  | Directory of boundary data in WRF format; see [[File naming convention of data directories]]<br>(effective only when $BDY_FORMAT = 2) |
 | DATA_BDY_GRADS |  | Directory of boundary data in GrADS format; see [[File naming convention of data directories]]<br>(effective only when $BDY_FORMAT = 4) |
 | DATA_ADDINFL |  $INDIR | Directory of additive inflation files<br>(effective only when $ADDINFL = 1 in config.cycle)  |
-| OBS |  | Directory of observation data in LETKF observation format |
+| OBS |  | Directory of observation data files; see [[File naming convention of data directories]] |
 
 ***
 
@@ -54,11 +53,17 @@
 | BDY_MEAN |  'mean' | Sub-directory name representing the ensemble mean in the boundary data directory<br> |
 | BDY_ENS |  0 | Use ensemble boundary conditions?<ul><li>0: &nbsp;No - Use a fixed boundary condition (under $BDY_MEAN) for all memebers</li><li>1: &nbsp;Yes - Use ensemble boundary conditions</li></ul> |
 | BDY_ROTATING |  0 | Use different series of boundary data for different cycles?<ul><li>0: &nbsp;No - Use the same series of boundary data files for all cycles</li><li>1: &nbsp;Yes - Use different series of boundary data files (which can overlap in time) for different cycles</li></ul>Note that this setting affects the file naming convention in the $DATA_BDY_* boundary data directory; see [[File naming convention of data directories]]<br> |
-| ENABLE_PARAM_USER |  0 | 0: Do not enable the 'PARAM_USER' section of the SCALE namelist<br>1: Enable the 'PARAM_USER' section of the SCALE namelist (require 'config.nml.scale_user' and customized version of SCALE)<br> |
-| OCEAN_INPUT |  0 | 0: No ocean input (use cycling ocean variables)<br>1: Update the ocean variables every cycle<br> |
-| OCEAN_FORMAT |  99 | 0: SCALE init files (with exactly same domain settings; do not need additional preprocessing)<br>99: From the same file as used in generating the boundary conditions ($BDY_FORMAT)<br> |
-| LAND_INPUT |  0 | 0: No land input (use cycling land variables)<br>1: Update the land variables every cycle<br> |
-| LAND_FORMAT |  99 | 0: SCALE init files (with exactly same domain settings; do not need additional preprocessing)<br>99: From the same file as used in generating the boundary conditions ($BDY_FORMAT)<br> |
+| BDYINT |  $LCYCLE | Time interval (second) of each time frame in the boundary data with multiple time frames in a file.<br>If there is only a single time frame in the boundary data files, set this value to be equal to $BDYCYCLE_INT, the time interval of each boundary data file.<br>In the offline-nesting run, this should be equal to the time interval of the history files in the parent domain's experiment.<br> |
+| BDYCYCLE_INT |  $BDYINT | Time interval (second) of each boundary data file (regardless of the multiple time frames in a file).<br>In the offline-nesting run, this should be equal to $LCYCLE in the parent domain's experiment.<br> |
+| PARENT_REF_TIME |  | Any time (format: YYYYMMDDhhmmss) at which a boundary data file exists (for boundary data with multiple time frames in a file, use the start time in a file).<br>This is used as a reference time to search the boundary data files; the program will search available boundary data files by plus/minus increments of $BDYCYCLE_INT based on this reference time.<br>This setting is only important when $LCYCLE < $BDYCYCLE_INT, likely in a offline-nesing run. In the case that $LCYCLE >= $BDYCYCLE_INT, this setting can be left blank. |
+| ENABLE_PARAM_USER |  0 | Use '&PARAM_USER' namelist section in the 'config.nml.scale_user' configuration file?<ul><li>0: &nbsp;No</li><li>1: &nbsp;Yes - This setting can only be used with a customized version of SCALE for SCALE-LETKF and it requires 'config.nml.scale_user' configuration file</li></ul> |
+| OCEAN_INPUT |  0 | In every cycle, update ocean variables from the ocean input files?<ul><li>0: &nbsp;No - Cycle the ocean variables same as for atmospheric variables</li><li>1: &nbsp;Yes - The list of ocean variables to be updated can be controlled in 'config.nml.scale_user' if using a customized version of SCALE for SCALE-LETKF; otherwise, all ocean variables will be updated</li></ul> |
+| OCEAN_FORMAT |  99 | The source of the ocean input files<br>(effective only when $OCEAN_INPUT = 1)<ul><li>0: &nbsp;Use prepared SCALE restart (init) files with exactly the same domain settings; no additional pre-processing is required</li><li>99: &nbsp;Use the same data source of the boundary data (based on $BDY_FORMAT setting)</li></ul> |
+| LAND_INPUT |  0 | In every cycle, update land variables from the land input files?<ul><li>0: &nbsp;No - Cycle the land variables same as for atmospheric variables</li><li>1: &nbsp;Yes - The list of land variables to be updated can be controlled in 'config.nml.scale_user' if using a customized version of SCALE for SCALE-LETKF; otherwise, all land variables will be updated</li></ul> |
+| LAND_FORMAT |  99 | The source of the land input files<br>(effective only when $OCEAN_INPUT = 1)<ul><li>0: &nbsp;Use prepared SCALE restart (init) files with exactly the same domain settings; no additional pre-processing is required</li><li>99: &nbsp;Use the same data source of the boundary data (based on $BDY_FORMAT setting)</li></ul> |
+| OBSNUM |  | Number of observation data files (in $OBS directory) to be assimilated at the same time |
+| OBSNAME[1] |  | Array of the file name prefix for each observation data file [1..$OBSNUM]; see [[File naming convention of data directories]] |
+| OBSOPE_SEPARATE[1] |  0 | Array of values indicating whether each observation data file should be processed using a separate observation operator program [1..$OBSNUM]<ul><li>0: &nbsp;No - Use built-in observation operator in the LETKF program</li><li>1: &nbsp;Yes - Use a separate observation operator program</li></ul> |
 
 ***
 
@@ -66,10 +71,10 @@
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| WINDOW_S |  | SCALE forecast time when the assimilation window starts (second) |
-| WINDOW_E |  | SCALE forecast time when the assimilation window ends (second) |
-| LCYCLE |  | Length of a DA cycle (second) |
-| LTIMESLOT |  | Timeslot interval for 4D-LETKF (second) |
+| WINDOW_S |  | SCALE forecast time when the assimilation window starts (second)<br>(Set this value to be equal to $LCYCLE for 3D-LETKF) |
+| WINDOW_E |  | SCALE forecast time when the assimilation window ends (second)<br>(Set this value to be equal to $LCYCLE for 3D-LETKF) |
+| LCYCLE |  | Length of a data assimilation cycle (second) |
+| LTIMESLOT |  | Time slot interval for 4D-LETKF (second)<br>(Set this value to be equal to $LCYCLE for 3D-LETKF) |
 
 ***
 
@@ -78,28 +83,42 @@
 | Variable | Default value | Explanation |
 | --- | --- | --- |
 | MEMBER |  | Ensemble size |
-| NNODES |  | Number of nodes |
-| PPN |  | Number of processes per node |
-| THREADS |  | Number of threads per process |
-| SCALE_NP |  | Number of processes to run SCALE |
-| BGJOB_INT |  | Interval of multiple background job submissions |
+| NNODES |  | Number of computing nodes used to run the job |
+| PPN |  | Number of processes per node (parallelized by MPI with $NNODES*$PPN processes) |
+| THREADS |  | Number of threads per MPI process (parallelized by OpenMP or automatic parallelization with this number of threads) |
+| SCALE_NP |  | Number of MPI processes to run a single member of the SCALE forecast |
 
 ***
 
-### Temporary directories to store runtime files
+### Use of the temporary runtime directories
 
 | Variable | Default value | Explanation |
 | --- | --- | --- |
-| DISK_ALL_RANK_LOCAL |  0 | Local disks for each process in the same node are independent?<br>0: No<br>1: Yes<br> |
-| DISK_MODE |  2 | Disk type used for the main temporary directory<br>1: share (link to TMP)<br>2: share (staging to TMP)<br>3: local (staging to TMPL)<br> |
-| DISK_MODE_CONSTDB |  $DISK_MODE | Disk type used for the temporary directory of static database<br> |
-| DISK_MODE_BDYDATA |  $DISK_MODE | Disk type used for the temporary directory of raw boundary data<br> |
-| DISK_MODE_OBS |  $DISK_MODE | Disk type used for the temporary directory of observation data<br> |
-| IO_ARB |  | Use I/O arbitrator?<br>0: No<br>1: Yes |
-| SYSNAME |  | A unique name in the machine |
-| TMPSUBDIR |  | (used to identify multiple runs in the same time) |
-| TMP |  | Temporary directory shared among all nodes |
-| TMPS |  | Temporary directory only on the server node<br>TMPSL="/tmp/gylien/$TMPSUBDIR" # Temporary directory only on the server node and on a local file system<br>TMPL= |
-| CLEAR_TMP |  1 | Clear temporary directories after the completion of job?<br>0: No<br>1: Yes<br> |
+| DISK_ALL_RANK_LOCAL |  0 | [USUALLY SET BY PRESET] Local disks for each MPI process in the same node are independent?<ul><li>0: &nbsp;No</li><li>1: &nbsp;Yes - Choose this when using the rank-directory on the K computer</li></ul> |
+| DISK_MODE |  2 | Type of disk and the way of using the disk for general files (except for the database, boundary, and observation files) in runtime<ul><li>1: &nbsp;Use a shared disk; only create symbolic links of the input/output files to $TMP directory for computation</li><li>2: &nbsp;Use a shared disk; copy the input files to $TMP directory for computation and copy the output files back (staging)</li><li>3: &nbsp;Use local disks; copy the input files to $TMPL directory for computation and copy the output files back (staging)</li></ul> |
+| DISK_MODE_CONSTDB |  $DISK_MODE | Type of disk and the way of using the disk for database (topo/landuse) files in runtime<ul><li>1-3: &nbsp;Same meaning as for $DISK_MODE</li></ul> |
+| DISK_MODE_BDYDATA |  $DISK_MODE | Type of disk and the way of using the disk for boundary data files in runtime<ul><li>1-3: &nbsp;Same meaning as for $DISK_MODE</li></ul> |
+| DISK_MODE_OBS |  $DISK_MODE | Type of disk and the way of using the disk for observation data files in runtime<ul><li>1-3: &nbsp;Same meaning as for $DISK_MODE</li></ul> |
+| SYSNAME |  | A string to be used in a part of the temporary directory name |
+| TMPSUBDIR |  | A part of the temporary directory name (should be unique in the machine to avoid any potential conflict when running multiple jobs at the same time) |
+| TMP |  | Temporary runtime directory path on a shared disk (available on both the head node and all computing nodes)<br>(On the K computer, effective only for the 'micro' job) |
+| TMPS |  | Temporary runtime directory path available only on the head node |
+| TMPSL |  $TMPS | [OPTIONAL] Temporary runtime directory path available only on the head node and on a local file system<br> |
+| TMPL |  | Temporary runtime directory path on local disks (available on all computing nodes; do not need to be available on the head node)<br>(On the K computer, do not need to set this) |
+| CLEAR_TMP |  1 | Clear the temporary directories after the completion of the job?<ul><li>0: &nbsp;No</li><li>1: &nbsp;Yes</li></ul> |
+
+***
+
+### Environmental settings
+
+| Variable | Default value | Explanation |
+| --- | --- | --- |
+| MPI_TYPE |  | [USUALLY SET BY PRESET] Type of MPI software<ul><li>'K': &nbsp;FUJITSU MPI on the K computer</li><li>'openmpi' &nbsp;Open MPI</li><li>'impi' &nbsp;Intel MPI</li><li>'sgimpt': &nbsp;SGI MPT</li></ul> |
+| MPIRUN |  | Path of the 'mpiexec' or 'mpirun' program |
+| SCP |  | Command (on computing nodes) used for built-in file staging (to copy runtime files from input/to output directories) |
+| SCP_HOSTPREFIX |  | [OPTIONAL] When using scp-like commands for built-in file staging, the prefix for the hostname of the head node<br>SCP="scp -q"<br>SCP_HOSTPREFIX="XXXX:" |
+| STAGE_THREAD |  | Number of threads for built-in parallel file staging |
+| TAR_THREAD |  | Number of threads for parallel archiving log files after the completion of the job<br>(effective only when $LOG_TYPE > 3) |
+| PYTHON |  | Command for the 'python' program |
 
 ***
