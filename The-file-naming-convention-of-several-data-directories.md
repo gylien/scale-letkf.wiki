@@ -1,1 +1,0 @@
-The file naming convention of several data directories
