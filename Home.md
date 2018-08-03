@@ -16,9 +16,11 @@
 
 ## [[Run a test case]]
 
-## [[Configurable settings]]
+## Configurable settings
 
-Explanation of configurable settings in bash scripts and in Fortran namelists
+Explanation of configurable settings in bash scripts and in Fortran namelists.
+
+* [[Version dad4dbf (2017.11.27)|Configurable settings [dad4dbf (2017.11.27)] ]]
 
 ## [Post-processing](https://github.com/gylien/metscripts/wiki/Post-processing-tools-for-SCALE-LETKF)
 
