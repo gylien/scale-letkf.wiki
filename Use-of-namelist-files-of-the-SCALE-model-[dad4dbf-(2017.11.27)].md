@@ -1,7 +1,7 @@
 
 The configuration files `config.nml.scale_pp`, `config.nml.scale_init`, and `config.nml.scale` are the same as the namelist files for **scale-rm_pp**, **scale-rm_init**, and **scale-rm** programs, respectively. Check the [SCALE-RM model documentation](http://r-ccs-climate.riken.jp/scale/doc/) for the explanation of the namelist variables.
 
-However, in the **SCALE-LETKF**, some SCALE namelist variables are to be automatically determined by the job scripts. They should have no assigned values and should be written in `config.nml.scale*` as:
+However, in the **SCALE-LETKF**, some SCALE namelist variables are to be automatically determined by the job scripts. Their values __should not be assigned by users__ and they should be written in `config.nml.scale*` as:
 ```
 !--VARIABLE--
 ```
