@@ -14,11 +14,11 @@ The input data files (boundary conditions / static data / observations) should b
     $DATA_BDY_WRF/YYYYMMDDhhmmss/<member>/wrfout_YYYYMMDDhhmmss
     ```
 
-`<member>`: [Member string](#member-string)
+__Note__:
+* When $BDY_ENS = 1 (using ensemble boundary conditions), `<member>` is the [member string](#member-string) and the ensemble data for all members need to be prepared.
+* When $BDY_ENS = 0 (using a fixed boundary condition), only one fixed (time series of) boundary condition needs to be prepared and `<member>` should be identical to $BDY_MEAN (default: `mean`).
 
 ### $DATA_BDY_GRADS
-
-(Three files, atm_*, sfc_*, land_*, for one time)
 
 * When [[$BDY_ROTATING|Explanation on "BDY_ROTATING"]] = 0:
 
@@ -36,7 +36,11 @@ The input data files (boundary conditions / static data / observations) should b
     $DATA_BDY_GRADS/YYYYMMDDhhmmss/<member>/land_YYYYMMDDhhmmss.grd
     ```
 
-`<member>`: [Member string](#member-string)
+__Note__:
+
+* Three files (`atm_*`, `sfc_*`, `land_*`) are required for one time.
+* When $BDY_ENS = 1 (using ensemble boundary conditions), `<member>` is the [member string](#member-string) and the ensemble data for all members need to be prepared.
+* When $BDY_ENS = 0 (using a fixed boundary condition), only one fixed (time series of) boundary condition needs to be prepared and `<member>` should be identical to $BDY_MEAN (default: `mean`).
 
 ### $DATA_TOPO, $DATA_LANDUSE, $DATA_BDY_SCALE, $DATA_BDY_SCALE_PREP, $INDIR
 
