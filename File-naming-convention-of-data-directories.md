@@ -1,4 +1,4 @@
-The input data files (boundary conditions / static data / observations) should be saved using the following naming convention:
+The input data files (boundary conditions / observations) should be saved using the following naming convention:
 
 ### $DATA_BDY_WRF
 
@@ -55,9 +55,10 @@ $OBS/${OBSNAME[2]}_YYYYMMDDhhmmss.dat
 $OBS/${OBSNAME[$OBSNUM]}_YYYYMMDDhhmmss.dat
 ```
 
-`$OBSNUM` (in `config.main`): Number of observation data files to be assimilated at the same time.
+__Note__:
 
-`$OBSNAME` (in `config.main`): File name prefix for each observation data file.
+* `$OBSNUM`: Number of observation data files to be assimilated at the same time.
+* `$OBSNAME`: File name prefix for each observation data file.
 
 ***
 
