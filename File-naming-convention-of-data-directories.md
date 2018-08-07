@@ -2,13 +2,13 @@ The input data files (boundary conditions / static data / observations) should b
 
 ### $DATA_BDY_WRF
 
-* When $BDY_ROTATING = 0:
+* When [[$BDY_ROTATING|Explanation on "BDY_ROTATING"]] = 0:
 
     ```
     $DATA_BDY_WRF/<member>/wrfout_YYYYMMDDhhmmss
     ```
 
-* When $BDY_ROTATING = 1:
+* When [[$BDY_ROTATING|Explanation on "BDY_ROTATING"]] = 1:
 
     ```
     $DATA_BDY_WRF/YYYYMMDDhhmmss/<member>/wrfout_YYYYMMDDhhmmss
@@ -20,7 +20,7 @@ The input data files (boundary conditions / static data / observations) should b
 
 (Three files, atm_*, sfc_*, land_*, for one time)
 
-* When $BDY_ROTATING = 0:
+* When [[$BDY_ROTATING|Explanation on "BDY_ROTATING"]] = 0:
 
     ```
     $DATA_BDY_GRADS/<member>/atm_YYYYMMDDhhmmss.grd
@@ -28,7 +28,7 @@ The input data files (boundary conditions / static data / observations) should b
     $DATA_BDY_GRADS/<member>/land_YYYYMMDDhhmmss.grd
     ```
 
-* When $BDY_ROTATING = 1:
+* When [[$BDY_ROTATING|Explanation on "BDY_ROTATING"]] = 1:
 
     ```
     $DATA_BDY_GRADS/YYYYMMDDhhmmss/<member>/atm_YYYYMMDDhhmmss.grd
@@ -38,11 +38,28 @@ The input data files (boundary conditions / static data / observations) should b
 
 `<member>`: [Member string](#member-string)
 
+### $DATA_TOPO, $DATA_LANDUSE, $DATA_BDY_SCALE, $DATA_BDY_SCALE_PREP, $INDIR
+
+A normal [[SCALE-LETKF experiment directory]] (parent domain for offline-nesting run).
+
 ### $OBS
 
-OBSNAME
+```
+$OBS/${OBSNAME[1]}_YYYYMMDDhhmmss.dat
+$OBS/${OBSNAME[2]}_YYYYMMDDhhmmss.dat
+...
+$OBS/${OBSNAME[$OBSNUM]}_YYYYMMDDhhmmss.dat
+```
 
-### Explanation of BDY_ROTATING
-### Member string
+`$OBSNUM` (in `config.main`): Number of observation data files to be assimilated at the same time.
 
-XXX
+`$OBSNAME` (in `config.main`): File name prefix for each observation data file.
+
+***
+
+#### Member string
+
+* Each ensemble member: 4-digit number with padding zeros if necessary; e.g., `0003`, `0100`.
+* Ensemble mean: `mean`.
+* Deterministic analysis member (Schraff et al. 2016 QJRMS): `mdet`.
+* Ensemble spread: `sprd`.
