@@ -1,4 +1,4 @@
-The input data files (boundary conditions / static data / observations) should be saved following this name convention:
+The input data files (boundary conditions / static data / observations) should be saved using the following naming convention:
 
 ### $DATA_BDY_WRF
 
@@ -14,7 +14,11 @@ The input data files (boundary conditions / static data / observations) should b
     $DATA_BDY_WRF/YYYYMMDDhhmmss/<member>/wrfout_YYYYMMDDhhmmss
     ```
 
+`<member>`: [Member string](#member-string)
+
 ### $DATA_BDY_GRADS
+
+(Three files, atm_*, sfc_*, land_*, for one time)
 
 * When $BDY_ROTATING = 0:
 
@@ -32,9 +36,13 @@ The input data files (boundary conditions / static data / observations) should b
     $DATA_BDY_GRADS/YYYYMMDDhhmmss/<member>/land_YYYYMMDDhhmmss.grd
     ```
 
+`<member>`: [Member string](#member-string)
+
 ### $OBS
 
 OBSNAME
 
 ### Explanation of BDY_ROTATING
 ### Member string
+
+XXX
