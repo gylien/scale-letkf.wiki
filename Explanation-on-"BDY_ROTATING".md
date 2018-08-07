@@ -1,1 +1,3 @@
-Explanation on "BDY_ROTATING"
+The `$BDY_ROTATING` variable in `config.main` controls the way that boundary data are provided to the experiment. `$BDY_ROTATING = 1` means that different series of the boundary data (can overlap in time) are used for different cycles.  Otherwise, `$BDY_ROTATING = 0` (default) means that only one series of boundary data is used for all cycles.  Note that the boundary data required for different cycles can overlap in time (depending on several other settings), so with `$BDY_ROTATING = 0` setting, same data may be repeatedly used in different (more than one) cycles.
+
+Note that with `$BDY_ROTATING = 1` setting, one additional directory level for forecast initial time is needed in the boundary data input directories (e.g., `$DATA_BDY_WRF` and `$DATA_BDY_GRADS`). See [[file naming convention of data directories]] for more details.
