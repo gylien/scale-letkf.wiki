@@ -19,19 +19,18 @@ In `config.main`:
 ```
 DATA_BDY_SCALE       # Parent domain's SCALE-LETKF experiment directory
 DATA_TOPO_BDY_SCALE  # Directory of the parent domain's topo files
-                     # (usually located under the parent domain's 
-                     #  SCALE-LETKF experiment directory)
+                     # (usually located under the parent domain's SCALE-LETKF
+                     #  experiment directory)
 BDY_FORMAT=1
 BDY_SINGLE_FILE=0
 BDY_SCALE_DIR='hist'
 BDY_ROTATING=0
-BDYINT               # Parent domain's output time interval of the 
-                     # history files;
-                     # should be equal to min{$LTIMESLOT, $FCSTOUT}
-                     # in the parent domain's cycling DA run
+BDYINT               # Parent domain's output time interval of the history files;
+                     # should be equal to min{$LTIMESLOT, $FCSTOUT} in the parent
+                     # domain's cycling DA run
 BDYCYCLE_INT         # $LCYCLE in the parent domain's cycling DA run
-PARENT_REF_TIME      # Any reference time at which the parent domain 
-                     # performed a DA analysis
+PARENT_REF_TIME      # Any reference time at which the parent domain performed
+                     # a DA analysis
 ```
 
 In `config.nml.scale_pp` and `config.nml.scale_init`:
@@ -76,10 +75,10 @@ Users can choose to 1) run the child domain's (ensemble) extended forecasts dire
     BDY_SINGLE_FILE=1
     BDY_SCALE_DIR='fcst'
     BDY_ROTATING=1
-    BDYINT               # Parent domain's output time interval of the 
-                         # history files in `fcst/` directory;
-                         # should be equal to $FCSTOUT in `config.fcst`
-                         # in the parent domain's forecast job
+    BDYINT               # Parent domain's output time interval of the history files
+                         # in the `fcst/` directory;
+                         # should be equal to $FCSTOUT in `config.fcst` in the parent
+                         # domain's forecast job
     ```
 
 ## Online nesting
