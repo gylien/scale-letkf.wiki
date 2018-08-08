@@ -1,6 +1,6 @@
 This section summarizes the related settings for offline-nesting experiments.
 
-### Cycling data assimilation experiments ('cycle' jobs)
+## Cycling data assimilation experiments ('cycle' jobs)
 
 #### When running the parent domain (in preparation for running the child domain):
 
@@ -47,7 +47,7 @@ In `config.nml.scale_pp` and `config.nml.scale_init`:
     DATA_BDY_SCALE_PRC_NUM_Y
     ```
 
-### Extended forecast experiments ('fcst' jobs)
+## Extended forecast experiments ('fcst' jobs)
 
 Users can choose to 1) run the child domain's (ensemble) extended forecasts directly driven by the parent domain's cycling analysis data or 2) first conduct the parent domain's (ensemble) extended forecasts and then use them to drive the child domain's (ensemble) extended forecasts, depending on their purposes.
 
