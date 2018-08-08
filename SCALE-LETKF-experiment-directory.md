@@ -1,5 +1,7 @@
 ### With split-file NetCDF I/O ($PNETCDF = 0 in `config.main`)
 
+* `<process>`: 6-digit SCALE sub-domain number
+
 ```
 $OUTDIR/                                  # SCALE-LETKF experiment directory
 ├── YYYYMMDDhhmmss/                       # date and time;
@@ -31,6 +33,15 @@ $OUTDIR/                                  # SCALE-LETKF experiment directory
 │   │   │   └── init_land.pe<process>.nc  #
 │   │   └── sprd/                         # ensemble spread
 │   │       └── init.pe<process>.nc
+│   ├── hist/                             # history files in cycling DA runs saved
+│   │   │                                 # for future offline-nesting run
+│   │   │                                 # (for 'cycle' jobs only)
+│   │   ├── <member>/                     # 4-digit ensemble member number
+│   │   │   └── history.pe<process>.nc
+│   │   ├── mean/                         # ensemble mean
+│   │   │   └── history.pe<process>.nc
+│   │   └── mdet/                         # deterministic run
+│   │       └── history.pe<process>.nc
 │   ├── fcst/                             # extended forecasts (for 'fcst' jobs only)
 │   │   ├── <member>/                              # 4-digit ensemble member number
 │   │   │   ├── history.pe<process>.nc             # forecast history files
@@ -100,9 +111,16 @@ $OUTDIR/                                  # SCALE-LETKF experiment directory
 │   │   ├── mdet.init_ocean.nc            # (same as for ensemble members)
 │   │   ├── mdet.init_land.nc             #
 │   │   └── sprd.init.nc                  # ensemble spread
+│   ├── hist/                             # history files in cycling DA runs saved
+│   │   │                                 # for future offline-nesting run
+│   │   │                                 # (for 'cycle' jobs only)
+│   │   ├── <member>.history.nc           # ensemble members
+│   │   ├── mean.history.nc               # ensemble mean
+│   │   └── mdet.history.nc               # deterministic run
 │   ├── fcst/                             # extended forecasts (for 'fcst' jobs only)
 │   │   ├── <member>.history.nc             # ensemble members
-│   │   ├── <member>.init_YYYYMMDDHHmmss.nc # restart files in the end of the forecast;
+│   │   ├── <member>.init_YYYYMMDDHHmmss.nc # restart files in the end of the
+│   │   │                                   # forecast;
 │   │   │                                   # YYYYMMDDHHmmss: forecast end time
 │   │   ├── mean.history.nc                 # ensemble mean
 │   │   ├── mean.init_YYYYMMDDHHmmss.nc     # (same as for ensemble members)
