@@ -13,13 +13,14 @@ $OUTDIR/                                  # SCALE-LETKF experiment directory
 │   │   │   └── init.pe<process>.nc
 │   │   └── sprd/                         # ensemble spread
 │   │       └── init.pe<process>.nc
-│   ├── anal/                             # analysis files (used for initial conditions)
+│   ├── anal/                             # analysis files
+│   │   │                                 # (used for initial conditions)
 │   │   ├── <member>/                     # 4-digit ensemble member number
 │   │   │   ├── init.pe<process>.nc       # analysis files
 │   │   │   ├── init_ocean.pe<process>.nc # initial conditions for ocean data
-│   │   │   │                             # when $OCEAN_INPUT = 1 and $OCEAN_FORMAT = 0
+│   │   │   │                             # when $OCEAN_INPUT=1 and $OCEAN_FORMAT=0
 │   │   │   └── init_land.pe<process>.nc  # initial conditions for land data
-│   │   │                                 # when $LAND_INPUT = 1 and $LAND_FORMAT = 0
+│   │   │                                 # when $LAND_INPUT=1 and $LAND_FORMAT=0
 │   │   ├── mean/                         # ensemble mean
 │   │   │   ├── init.pe<process>.nc       #
 │   │   │   ├── init_ocean.pe<process>.nc # (same as for ensemble members)
@@ -33,7 +34,7 @@ $OUTDIR/                                  # SCALE-LETKF experiment directory
 │   ├── fcst/                             # extended forecasts (for 'fcst' jobs only)
 │   │   ├── <member>/                              # 4-digit ensemble member number
 │   │   │   ├── history.pe<process>.nc             # forecast history files
-│   │   │   └── init_YYYYMMDDHHmmss.pe<process>.nc # restart files in the end of the 
+│   │   │   └── init_YYYYMMDDHHmmss.pe<process>.nc # restart files in the end of the
 │   │   │                                          # forecasts;
 │   │   │                                          # YYYYMMDDHHmmss: forecast end time
 │   │   ├── mean/                                  # ensemble mean
