@@ -1,4 +1,4 @@
-SCALE-LETKF experiment directory
+### With split-file NetCDF I/O ($PNETCDF = 0 in `config.main`)
 
 ```
 $OUTDIR/                                  # SCALE-LETKF experiment directory
@@ -49,7 +49,7 @@ $OUTDIR/                                  # SCALE-LETKF experiment directory
 │   │   ├── mean/                         # ensemble mean
 │   │   │   └── boundary.pe<process>.nc
 │   │   └── mdet/                         # deterministic run
-│   │   │   └── boundary.pe<process>.nc
+│   │       └── boundary.pe<process>.nc
 │   ├── log/                              # log files
 │   │   ├── scale_pp/                     # for 'scale_pp' steps in 'cycle' jobs
 │   │   ├── scale_init/                   # for 'scale_init' steps in 'cycle' jobs
@@ -69,6 +69,65 @@ $OUTDIR/                                  # SCALE-LETKF experiment directory
     ├── addi/                             # additive inflation fields
     │   └── <member>/                     # 4-digit ensemble member number
     │       └── init.pe<process>.nc
+    └── log/
+        └── latlon_domain_catalogue.txt   # SCALE "domain catalogue" files
+                                          # (for offline nesting)
+```
+
+### With single-file PnetCDF I/O ($PNETCDF = 1 in `config.main`)
+
+```
+$OUTDIR/                                  # SCALE-LETKF experiment directory
+├── YYYYMMDDhhmmss/                       # date and time;
+│   │                                     # for 'fcst' jobs: forecast initial time
+│   ├── gues/                             # first-guess files (for 'cycle' jobs only)
+│   │   ├── <member>.init.nc              # ensemble members
+│   │   │                                 # (<member>: 4-digit member number)
+│   │   ├── mean.init.nc                  # ensemble mean
+│   │   ├── mdet.init.nc                  # deterministic run
+│   │   └── sprd.init.nc                  # ensemble spread
+│   ├── anal/                             # analysis files
+│   │   │                                 # (used for initial conditions)
+│   │   ├── <member>.init.nc              # ensemble members
+│   │   ├── <member>.init_ocean.nc        # initial conditions for ocean data
+│   │   │                                 # when $OCEAN_INPUT=1 and $OCEAN_FORMAT=0
+│   │   ├── <member>.init_land.nc         # initial conditions for land data
+│   │   │                                 # when $LAND_INPUT=1 and $LAND_FORMAT=0
+│   │   ├── mean.init.nc                  # ensemble mean
+│   │   ├── mean.init_ocean.nc            # (same as for ensemble members)
+│   │   ├── mean.init_land.nc             #
+│   │   ├── mdet.init.nc                  # deterministic run
+│   │   ├── mdet.init_ocean.nc            # (same as for ensemble members)
+│   │   ├── mdet.init_land.nc             #
+│   │   └── sprd.init.nc                  # ensemble spread
+│   ├── fcst/                             # extended forecasts (for 'fcst' jobs only)
+│   │   ├── <member>.history.nc             # ensemble members
+│   │   ├── <member>.init_YYYYMMDDHHmmss.nc # restart files in the end of the forecast;
+│   │   │                                   # YYYYMMDDHHmmss: forecast end time
+│   │   ├── mean.history.nc                 # ensemble mean
+│   │   ├── mean.init_YYYYMMDDHHmmss.nc     # (same as for ensemble members)
+│   │   ├── mdet.history.nc                 # deterministic run
+│   │   └── mdet.init_YYYYMMDDHHmmss.nc     # (same as for ensemble members)
+│   ├── bdy/                              # boundary files saved for repeated use
+│   │   ├── <member>.boundary.nc          # ensemble members
+│   │   ├── mean.boundary.nc              # ensemble members
+│   │   └── mdet.boundary.nc              # deterministic run
+│   ├── log/                              # log files
+│   │   ├── scale_pp/                     # for 'scale_pp' steps in 'cycle' jobs
+│   │   ├── scale_init/                   # for 'scale_init' steps in 'cycle' jobs
+│   │   ├── scale/                        # for 'scale' steps in 'cycle' jobs
+│   │   ├── obsope/                       # for 'obsope' steps in 'cycle' jobs
+│   │   ├── letkf/                        # for 'letkf' steps in 'cycle' jobs
+│   │   ├── fcst_scale_pp/                # for 'scale_pp' steps in 'fcst' jobs
+│   │   ├── fcst_scale_init/              # for 'scale_init' steps in 'fcst' jobs
+│   │   └── fcst_scale/                   # for 'scale' steps in 'fcst' jobs
+│   └── obs/                              # observation-space diagnostic files
+│       └── obsdep.dat                    # observation departures
+└── const/                                # time-invariant files
+    ├── topo.nc                           # topography files
+    ├── landuse.nc                        # land-use files
+    ├── addi/                             # additive inflation fields
+    │   └── <member>.init.nc              # ensemble members
     └── log/
         └── latlon_domain_catalogue.txt   # SCALE "domain catalogue" files
                                           # (for offline nesting)
