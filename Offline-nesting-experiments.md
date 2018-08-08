@@ -10,6 +10,10 @@ OUT_OPT=1      # Need to save complete history files for all members
 TOPOOUT_OPT=1  # Need to save topography files at least one time
 ```
 
+In `config.nml.scale`:
+
+* [[minimum history outputs for offline nesting|Minimum history outputs#minimum history outputs for offline nesting]] needs to be met, controlled in `&HISTITEM` sections.
+
 #### When running the child domain:
 
 In `config.main`:
