@@ -61,7 +61,8 @@ $OUTDIR/                                  # SCALE-LETKF experiment directory
 │   │   │   └── boundary.pe<process>.nc
 │   │   └── mdet/                         # deterministic run
 │   │       └── boundary.pe<process>.nc
-│   ├── log/                              # log files
+│   ├── log/                              # log files (may be archived based on 
+│   │   │                                 #            $LOG_TYPE setting)
 │   │   ├── scale_pp/                     # for 'scale_pp' steps in 'cycle' jobs
 │   │   ├── scale_init/                   # for 'scale_init' steps in 'cycle' jobs
 │   │   ├── scale/                        # for 'scale' steps in 'cycle' jobs
@@ -130,7 +131,8 @@ $OUTDIR/                                  # SCALE-LETKF experiment directory
 │   │   ├── <member>.boundary.nc          # ensemble members
 │   │   ├── mean.boundary.nc              # ensemble members
 │   │   └── mdet.boundary.nc              # deterministic run
-│   ├── log/                              # log files
+│   ├── log/                              # log files (may be archived based on 
+│   │   │                                 #            $LOG_TYPE setting)
 │   │   ├── scale_pp/                     # for 'scale_pp' steps in 'cycle' jobs
 │   │   ├── scale_init/                   # for 'scale_init' steps in 'cycle' jobs
 │   │   ├── scale/                        # for 'scale' steps in 'cycle' jobs
