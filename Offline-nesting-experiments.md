@@ -1,5 +1,3 @@
-## Offline nesting
-
 This section summarizes the related settings for offline-nesting experiments.
 
 ### Cycling data assimilation experiments ('cycle' jobs)
@@ -80,7 +78,3 @@ Users can choose to 1) run the child domain's (ensemble) extended forecasts dire
                          # should be equal to $FCSTOUT in `config.fcst` in the parent
                          # domain's forecast job
     ```
-
-## Online nesting
-
-(Documentation to be completed)
