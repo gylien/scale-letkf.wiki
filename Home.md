@@ -16,11 +16,23 @@
 
 ## [[Run a test case]]
 
-## Configurable settings
+## Run experiments
 
-Explanation of configurable settings in bash scripts and in Fortran namelists.
+* __Configurable settings__ in bash scripts and in Fortran namelists.
 
-* [[Version dad4dbf (2017.11.27)|Configurable settings [dad4dbf (2017.11.27)] ]]
+  * [[Version dad4dbf (2017.11.27)|Configurable settings [dad4dbf (2017.11.27)] ]]
+
+* [[Contents of the SCALE-LETKF experiment directory|SCALE LETKF experiment directory]]
+
+* [[File naming convention of data directories]]
+
+* [[Explanation on "BDY_ROTATING"]]
+
+* [[Offline nesting experiments]]
+
+* [[Online nesting experiments]] (documentation to be written)
+
+* [[Himawari 8 radiances DA]]
 
 ## [Post-processing](https://github.com/gylien/metscripts/wiki/Post-processing-tools-for-SCALE-LETKF)
 
