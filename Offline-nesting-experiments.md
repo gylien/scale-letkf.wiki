@@ -1,4 +1,4 @@
-This section summarizes the related settings for offline-nesting experiments.
+This section summarizes the necessary settings related to the offline-nesting experiments.
 
 ## Cycling data assimilation experiments ('cycle' jobs)
 
