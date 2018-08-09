@@ -28,9 +28,9 @@
 | Variable | Default value | Explanation |
 | --- | --- | --- |
 | OUT_OPT |  | Level of completeness of forecast files<br><pre> &nbsp; &nbsp; fcst<br>-- &nbsp; history restart#<br>1: &nbsp; o &nbsp; &nbsp; &nbsp; o<br>2: &nbsp; o<br># = restart file in the end of the forecast</pre> |
-| TOPOOUT_OPT |  | Level of completeness of topography files<br><pre>-- &nbsp; topo<br>1: &nbsp; o<br>2: &nbsp; (none)</pre> |
-| LANDUSEOUT_OPT |  | Level of completeness of land-use files<br><pre>-- &nbsp; landuse<br>1: &nbsp; o<br>2: &nbsp; (none)</pre> |
-| BDYOUT_OPT |  | Level of completeness of SCALE boundary files<br><pre> &nbsp; &nbsp; bdy<br>-- &nbsp; mean members<br>1: &nbsp; o &nbsp; &nbsp;o<br>2: &nbsp; o<br>3: &nbsp; (none)</pre> |
+| TOPOOUT_OPT |  | Level of completeness of topography files<br><pre>-- &nbsp; topo<br>1: &nbsp; o<br>2: &nbsp; (none)</pre> * The topography file output can be used in a later run with the same domain settings. |
+| LANDUSEOUT_OPT |  | Level of completeness of land-use files<br><pre>-- &nbsp; landuse<br>1: &nbsp; o<br>2: &nbsp; (none)</pre> * The land-use file output can be used in a later run with the same domain settings. |
+| BDYOUT_OPT |  | Level of completeness of SCALE boundary files<br><pre> &nbsp; &nbsp; bdy<br>-- &nbsp; mean members<br>1: &nbsp; o &nbsp; &nbsp;o<br>2: &nbsp; o<br>3: &nbsp; (none)</pre> * The SCALE boundary file output can be used in a later run with the same domain and forecast settings. |
 | LOG_OPT |  | Level of completeness of log files of each program<br><pre> &nbsp; &nbsp; topo landuse bdy scale<br>-- &nbsp; log &nbsp;log &nbsp; &nbsp; log log<br>1-2: o &nbsp; &nbsp;o &nbsp; &nbsp; &nbsp; o &nbsp; o<br>3: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;o<br>4: &nbsp; (none)</pre> |
 | LOG_TYPE |  | Completeness of log file output and the way of saving them<ul><li>1: &nbsp;Only save the log file from the head computing process</li><li>2: &nbsp;Save all log files from all MPI processes</li><li>3: &nbsp;Save all log files from all MPI processes in an archive file (\*.tar)</li><li>4: &nbsp;Save all log files from all MPI processes in a compressed archive file (\*.tar.gz)</li></ul> |
 
