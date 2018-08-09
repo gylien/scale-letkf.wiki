@@ -80,5 +80,5 @@ Users can choose to 1) run the child domain's (ensemble) extended forecasts dire
     BDYINT               # Parent domain's output time interval of the history files
                          # in the `fcst/` directory;
                          # should be equal to $FCSTOUT in `config.fcst` in the parent
-                         # domain's forecast job
+                         # domain's forecast run
     ```
