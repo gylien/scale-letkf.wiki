@@ -17,7 +17,7 @@ The list of forecast domains and observation data sets currently used is shown b
 * Forecasts
 
 | Domain | dx | dt | Forecast length | Member | Initial/boundary data |
-| --- | --- | 
+| --- | --- |  --- |  --- |  --- |  --- | 
 | D1 | 18 km | 40 sec | 5 days | 1 (mdet) | D1 analysis |
 | D2* | 6 km | 20 sec | 18 hours | 50 | D1 analysis |
 | D3 | 1 km | 4 sec | 6 hours | 50 | D2 forecast |
