@@ -1,5 +1,3 @@
-## Usage on Oakforest-PACS
-
 ### Compile SCALE
 
 * **Set environment variables**
