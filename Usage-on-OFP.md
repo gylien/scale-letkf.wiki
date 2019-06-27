@@ -4,13 +4,12 @@
 
 * **Set environment variables**
  ```ShellSession
-
+$ export SCALE_SYS=OFP
+$ export SCALE_ENABLE_OPENMP=T ### necessary for SCALE-5.3
  ```
 
 * **Compile SCALE-RM**
  ```ShellSession
-$ export SCALE_SYS=K
-$ export AGGRESSIVE=T
 $ cd scale/scale-rm/src
 $ make  # 'make -j 8' for parallel compiling using 8 threads
  ```
@@ -24,7 +23,7 @@ See [SCALE users Guide](http://r-ccs-climate.riken.jp/scale/doc/scale_users_guid
 * **Link or copy the configuration file**
  ```ShellSession
 $ cd scale/letkf/scale
-$ ln -s arch/configure.user.K configure.user  # Note the file name change
+$ ln -s arch/configure.user.ofp configure.user  # Note the file name change
  ```
 
 * **Compile all LETKF programs**
