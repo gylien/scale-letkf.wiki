@@ -22,5 +22,7 @@ The list of forecast domains and observation data sets currently used is shown b
 | D2* | 6 km | 20 sec | 18 hours | 50 | D1 analysis |
 | D3 | 1 km | 4 sec | 6 hours | 50 | D2 forecast |
 
+\* D2 forecast is performed as online-nesting system combined with D1.  
+
 ## Reference
 [Lien et al. 2017](https://www.jstage.jst.go.jp/article/sola/13/0/13_2017-001/_article/-char/ja/)
