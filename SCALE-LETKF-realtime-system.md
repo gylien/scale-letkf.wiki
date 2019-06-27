@@ -1,9 +1,11 @@
 # SCALE-LETKF realtime system
 
 ## Overview
-**SCALE-LETKF realtime system** is an experimental real-time forecast system for Japan area using SCALE-LETKF with multiple domains. 
-The system is currently running on Oakforest-PACS and produces forecasts for multiple domains of various scales every 6 hours.
-The list of forecast domains and observation data sets currently used is shown below. 
+**SCALE-LETKF realtime system** is an experimental real-time forecast system for Japan area using SCALE-LETKF with multiple domains.   
+
+The system is currently running on Oakforest-PACS and produces forecasts for multiple domains of various scales every 6 hours.  
+
+The list of forecast domains and observation data sets currently used is shown below.   
 
 ## Analysis and forecast domains 
 
