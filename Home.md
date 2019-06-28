@@ -34,6 +34,8 @@
 
 * [[Himawari 8 radiances DA]]
 
+* **[[Realtime system]]**
+
 ## [Post-processing](https://github.com/gylien/metscripts/wiki/Post-processing-tools-for-SCALE-LETKF)
 
 ## [[Automatic testing]]
