@@ -15,9 +15,9 @@ HTML tools for quicklook and monitoring are available at
 
 * Analysis
 
-| Domain | dx | Observation data | DA Method | DA Cycle length | Initial/boundary data |
-| --- | --- | --- |  --- |  --- |  --- | 
-| [D1](https://github.com/gylien/scale-letkf/wiki/realtime-D1-analysis-and-forecast) | 18 km | NCEP PREPBUFR | LETKF | 6 hours | NCEP GFS |
+| Domain | dx | Observation data | DA Cycle length | Initial/boundary data |
+| --- | --- | --- | --- |  --- | 
+| [D1](https://github.com/gylien/scale-letkf/wiki/realtime-D1-analysis-and-forecast) | 18 km | NCEP PREPBUFR | 6 hours | NCEP GFS |
 
 
 * Forecasts
