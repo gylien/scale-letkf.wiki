@@ -11,8 +11,6 @@ The control scripts are available at a private github repository [https://github
 HTML tools for quicklook and monitoring are available at  
  [http://daweb.r-ccs27.riken.jp/~amemiya/scale/](http://daweb.r-ccs27.riken.jp/~amemiya/scale/) (accessible only inside R-CCS net).
 
-The list of forecast domains and observation data sets currently used is shown below.   
-
 ## Analysis and forecast domains 
 
 * Analysis
