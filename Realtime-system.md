@@ -32,5 +32,9 @@ The list of forecast domains and observation data sets currently used is shown b
 
 \* D2 forecast is performed as online-nesting system combined with D1.  
 
+## Corresponding branch
+
+branch [realtime_fcst_D1-3_ope](https://github.com/gylien/scale-letkf/tree/realtime_fcst_D1-3_ope) is currently used.  
+
 ## Reference
 [Lien et al. 2017](https://www.jstage.jst.go.jp/article/sola/13/0/13_2017-001/_article/-char/ja/)
