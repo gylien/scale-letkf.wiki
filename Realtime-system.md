@@ -18,7 +18,7 @@ The list of forecast domains and observation data sets currently used is shown b
 
 | Domain | dx | dt | Observation data | DA Method | DA Cycle length | Initial/boundary data |
 | --- | --- | --- |  --- |  --- |  --- |  --- | 
-| D1 | 18 km | 40 sec | NCEP PREPBUFR | 4D-LETKF | 6 hours | NCEP GFS |
+| D1 | 18 km | 40 sec | NCEP PREPBUFR | LETKF | 6 hours | NCEP GFS |
 
 
 * Forecasts
