@@ -5,7 +5,8 @@
 
 The system is currently running on Oakforest-PACS and produces forecasts for multiple domains every 6 hours.  
 
-The control scripts for the automatic execution of the system are prepared on a team server and shared at a private github repository [https://github.com/aamemiya/scale-letkf-rt-interface](https://github.com/aamemiya/scale-letkf-rt-interface).  
+The automatic execution of the system are controlled from a team server.
+The control scripts are available at a private github repository [https://github.com/aamemiya/scale-letkf-rt-interface](https://github.com/aamemiya/scale-letkf-rt-interface)(member only). 
 
 HTML tools for quicklook and monitoring are available at  
  [http://daweb.r-ccs27.riken.jp/~amemiya/scale/](http://daweb.r-ccs27.riken.jp/~amemiya/scale/) (accessible only inside R-CCS net).
