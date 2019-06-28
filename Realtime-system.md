@@ -30,7 +30,7 @@ The list of forecast domains and observation data sets currently used is shown b
 | [D2](https://github.com/gylien/scale-letkf/wiki/realtime-D2-forecast)* | 6 km | 20 sec | 18 hours | 50 | D1 analysis |
 | [D3](https://github.com/gylien/scale-letkf/wiki/realtime-D3-forecast) | 1 km | 4 sec | 6 hours | 50 | D2 forecast |
 
-\* D2 forecast is performed as online-nesting system combined with D1.  
+\* D2 forecast is performed as an online-nesting system combined with D1.  
 
 ## Sources
 
