@@ -15,18 +15,18 @@ HTML tools for quicklook and monitoring are available at
 
 * Analysis
 
-| Domain | dx | dt | Observation data | DA Method | DA Cycle length | Initial/boundary data |
-| --- | --- | --- |  --- |  --- |  --- |  --- | 
-| [D1](https://github.com/gylien/scale-letkf/wiki/realtime-D1-analysis-and-forecast) | 18 km | 40 sec | NCEP PREPBUFR | LETKF | 6 hours | NCEP GFS |
+| Domain | dx | Observation data | DA Method | DA Cycle length | Initial/boundary data |
+| --- | --- | --- |  --- |  --- |  --- | 
+| [D1](https://github.com/gylien/scale-letkf/wiki/realtime-D1-analysis-and-forecast) | 18 km | NCEP PREPBUFR | LETKF | 6 hours | NCEP GFS |
 
 
 * Forecasts
 
-| Domain | dx | dt | Forecast length | Member | Initial/boundary data |
-| --- | --- |  --- |  --- |  --- |  --- | 
-| [D1](https://github.com/gylien/scale-letkf/wiki/realtime-D1-analysis-and-forecast) | 18 km | 40 sec | 5 days | 1 (mdet) | D1 analysis / NCEP GFS |
-| [D2](https://github.com/gylien/scale-letkf/wiki/realtime-D2-forecast)* | 6 km | 20 sec | 18 hours | 50 | D1 analysis |
-| [D3](https://github.com/gylien/scale-letkf/wiki/realtime-D3-forecast) | 1 km | 4 sec | 6 hours | 50 | D2 forecast |
+| Domain | dx | Forecast length | Member | Initial/boundary data |
+| --- | --- | --- |  --- |  --- | 
+| [D1](https://github.com/gylien/scale-letkf/wiki/realtime-D1-analysis-and-forecast) | 18 km | 5 days | 1 (mdet) | D1 analysis / NCEP GFS |
+| [D2](https://github.com/gylien/scale-letkf/wiki/realtime-D2-forecast)* | 6 km | 18 hours | 50 | D1 analysis |
+| [D3](https://github.com/gylien/scale-letkf/wiki/realtime-D3-forecast) | 1 km | 6 hours | 50 | D2 forecast |
 
 \* D2 forecast is performed as an online-nesting system combined with D1.  
 
