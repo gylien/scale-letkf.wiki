@@ -31,7 +31,12 @@ HTML tools for quicklook and monitoring are available at
 \* D2 forecast is performed as an online-nesting system combined with D1.  
 
 ## Sources
+### SCALE-RM
+Current version 
+[https://gitlab.com/scale-met/scale/tree/5.3.x_LETKF/](https://gitlab.com/scale-met/scale/tree/5.3.x_LETKF/)  
+(Do not use the master branch [http://scale.aics.riken.jp/ja/download/index.html](http://scale.aics.riken.jp/ja/download/index.html) : There are some differences including additional namelists)
 
+### SCALE-LETKF
 Branch [realtime_fcst_D1-3_ope](https://github.com/gylien/scale-letkf/tree/realtime_fcst_D1-3_ope) is currently used.  
 
 For the innermost domain for PAWR assimilation, branch [dacycle_OFP](https://github.com/gylien/scale-letkf/tree/dacycle_OFP) is developed. 
