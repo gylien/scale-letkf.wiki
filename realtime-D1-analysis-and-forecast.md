@@ -1,7 +1,7 @@
 ## SCALE-LETKF realtime system domain 1
 ### Overview
 
-* Domain setting
+* Domain setting  
 
 | --- | --- |
 | Target area | Japan |
