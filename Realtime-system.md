@@ -31,7 +31,7 @@ HTML tools for quicklook and monitoring are available at
 
 \* D2 forecast is performed as an online-nesting system combined with D1.  
 
-<img src="https://github.com/aamemiya/shared_image/blob/master/map_d1-4.png" width="600px">
+<img src="https://github.com/aamemiya/shared_image/blob/master/map_d1-4.png" width="450px">
 
 ## Sources
 ### SCALE-RM
