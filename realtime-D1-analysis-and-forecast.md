@@ -20,7 +20,7 @@
 
 NCEP GFS analysis and forecast data is used for the boundary condition.   
 The data is obtained from [NOMAD](https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/) and converted every 6 hours.   
-The scripts for automatic download, conversion and plot are available at [https://github.com/aamemiya/scale-letkf-rt-interface/tree/master/data](https://github.com/aamemiya/scale-letkf-rt-interface)(private repository).
+The scripts for automatic download, conversion and plot are available at [https://github.com/aamemiya/scale-letkf-rt-interface](https://github.com/aamemiya/scale-letkf-rt-interface)(private repository).
 
 ### Analysis cycle
 
