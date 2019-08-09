@@ -2,6 +2,10 @@
 [Oakforest-PACS webpage](https://www.cc.u-tokyo.ac.jp/supercomputer/ofp/service/)  
 [User portal](https://ofp-www.jcahpc.jp/cgi-bin/hpcportal.en/index.cgi)
 
+### Version 
+
+Use the branch [https://gitlab.com/scale-met/scale/tree/5.3.x_LETKF/](https://gitlab.com/scale-met/scale/tree/5.3.x_LETKF/)
+
 ### Compile SCALE
 
 * **Set environment variables**
