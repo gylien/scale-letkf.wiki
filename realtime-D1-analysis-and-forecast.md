@@ -6,7 +6,7 @@
 | | |
 | --- | --- |
 | Target area | Japan |
-| Map projection | Lambert |
+| Map projection | Lambert conformal conic projection|
 | dx | 18 km |
 | Model top | 28.8 km |
 | levels | 60 |
