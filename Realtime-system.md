@@ -18,7 +18,7 @@ HTML tools for quicklook and monitoring are available at
 | Domain | dx | Observation data | DA Cycle length | Initial/boundary data |
 | --- | --- | --- | --- |  --- | 
 | [D1](https://github.com/gylien/scale-letkf/wiki/realtime-D1-analysis-and-forecast) | 18 km | NCEP PREPBUFR | 6 hours | NCEP GFS |
-| (D4) | 250 m | Phased Array Weather Radar | 30 sec | D3 forecast |
+| D4 | 250 m | Phased Array Weather Radar | 30 sec | D3 forecast |
 
 * Forecasts
 
@@ -27,7 +27,7 @@ HTML tools for quicklook and monitoring are available at
 | [D1](https://github.com/gylien/scale-letkf/wiki/realtime-D1-analysis-and-forecast) | 18 km | 5 days | 1 (mdet) | D1 analysis / NCEP GFS |
 | [D2](https://github.com/gylien/scale-letkf/wiki/realtime-D2-forecast)* | 6 km | 18 hours | 50 | D1 analysis |
 | [D3](https://github.com/gylien/scale-letkf/wiki/realtime-D3-forecast) | 1 km | 6 hours | 50 | D2 forecast |
-| (D4) | 250 m | 30 min | 1 | D4 analysis / D3 forecast |
+| D4 | 250 m | 30 min | 1 | D4 analysis / D3 forecast |
 
 \* D2 forecast is performed as an online-nesting system combined with D1.  
 
@@ -36,13 +36,13 @@ HTML tools for quicklook and monitoring are available at
 ## Sources
 ### SCALE-RM
 Current version 
-[https://gitlab.com/scale-met/scale/tree/5.3.x_LETKF/](https://gitlab.com/scale-met/scale/tree/5.3.x_LETKF/)  
+[https://gitlab.com/scale-met/scale/tree/LETKF-5.3.4/](https://gitlab.com/scale-met/scale/tree/LETKF-5.3.4/)  
 (Do not use the master branch [http://scale.aics.riken.jp/ja/download/index.html](http://scale.aics.riken.jp/ja/download/index.html) : There are some differences including additional namelists)
 
 ### SCALE-LETKF
 Branch [realtime_fcst_D1-3_ope](https://github.com/gylien/scale-letkf/tree/realtime_fcst_D1-3_ope) is currently used.  
 
-For the innermost domain for PAWR assimilation, branch [dacycle_OFP](https://github.com/gylien/scale-letkf/tree/dacycle_OFP) is developed. 
+For the innermost domain for PAWR assimilation, branch [dacycle_OFP](https://github.com/gylien/scale-letkf/tree/dacycle_OFP) is being developed. 
 
 ## Reference
 [Lien et al. 2017](https://www.jstage.jst.go.jp/article/sola/13/0/13_2017-001/_article/-char/ja/)
