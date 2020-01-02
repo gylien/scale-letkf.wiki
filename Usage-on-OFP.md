@@ -4,7 +4,7 @@
 
 ### Version 
 
-Use the branch [https://gitlab.com/scale-met/scale/tree/5.3.x_LETKF/](https://gitlab.com/scale-met/scale/tree/5.3.x_LETKF/)
+Use the branch [https://gitlab.com/scale-met/scale/tree/5.3.x_LETKF/](https://gitlab.com/scale-met/scale/tree/LETKF_5.3.4/)
 
 ### Compile SCALE
 
