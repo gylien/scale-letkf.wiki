@@ -43,8 +43,8 @@ Analysis and forecast ensemble means (state variables and radar reflectivity) ar
 # Tunable parameters
 ## PARAM_LETKF
 RELAX_ALPHA_SPREAD: Coefficient for RTPS  
-POSITIVE_DEFINITE_Q: Enforce qv to be positive  
-POSITIVE_DEFINITE_QHYD: Enforce qh to be positive  
+POSITIVE_DEFINITE_Q: Negative qv in analysis is replaced with zero
+POSITIVE_DEFINITE_QHYD: Negative qh (hydrometeors) in analysis are replaced with zero
 
 ## PARAM_LETKF_OBS
 HORI_LOCAL & VERT_LOCAL: Localization scales 
