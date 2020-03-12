@@ -36,6 +36,24 @@ LETKF logs can be monitored by
   
 # Check results
 ## Analysis & forecast imagery
-Two-dimensional plots drawing radar reflectivity are stored at $OUTDIR/$STIME/dafcst   
+Two-dimensional plots drawing radar reflectivity are stored at $OUTDIR/$STIME/dafcst  
+   
 Analysis and forecast ensemble means (state variables and radar reflectivity) are stored at $OUTDIR/$STIME/mean_grads
 
+# Tunable parameters
+## PARAM_LETKF
+RELAX_ALPHA_SPREAD: Coefficient for RTPS  
+POSITIVE_DEFINITE_Q: Enforce qv to be positive  
+POSITIVE_DEFINITE_QHYD: Enforce qh to be positive  
+
+## PARAM_LETKF_OBS
+HORI_LOCAL & VERT_LOCAL: Localization scales 
+MAX_NOBS_PER_GRID: Maximum number of observations assimilated in each grid (so-called "observation number limit")  
+
+## PARAM_LETKF_RADAR
+RADAR_SO_SIZE_HORI & RADAR_SO_SIZE_VERT: Super-ob scale for PAWR  
+MIN_RADAR_REF_MEMBER_OBSRAIN: Required rainy members if PAWR observation is rainy
+MIN_RADAR_REF_MEMBER_OBSNORAIN: Required rainy members if PAWR observation is clear  
+
+## PARAM_OBS_ERROR
+OBSERR_RADAR_REF & OBSERR_RADAR_VR: Observation errors  
