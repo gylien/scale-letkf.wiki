@@ -5,4 +5,6 @@ or copy from
 /work/hp150019/share/honda/SCALE-LETKF/src (on OFP)
 
 ## LETKF
-git clone 
+`git clone https://github.com/gylien/scale-letkf.git`  
+`cd scale-letkf`  
+`git checkout dacycle_OFP`  
