@@ -25,10 +25,14 @@ or copy from
 
 # Run a job  
 `cd run`  
-`ln -sf config/$EXPNAME/config.* .`  (e.g., EXPNAME=D4_500m_20190910)
+`ln -sf config/$EXPNAME/config.* .`  (e.g., EXPNAME=D4_500m_20190910)  
 `nohup ./cycle_ofp.sh >log&`  
 
 LETKF logs can be monitored by  
 `tail scale-letkf/scale/tmp/scale-letkf_$EXPNAME/cycle_job.o*`  
   
-   
+# Check results
+## Analysis & forecast imagery
+Two-dimensional plots drawing radar reflectivity are stored at $OUTDIR/$STIME/dafcst   
+Analysis and forecast ensemble means (state variables and radar reflectivity) are stored at $OUTDIR/$STIME/mean_grads
+
