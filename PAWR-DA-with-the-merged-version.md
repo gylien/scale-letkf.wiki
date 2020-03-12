@@ -8,3 +8,12 @@ or copy from
 `git clone https://github.com/gylien/scale-letkf.git`  
 `cd scale-letkf`  
 `git checkout dacycle_OFP`  
+
+#  Compile the codes
+`export SCALE_SYS=OFP`  
+`export SCALE_ENABLE_PNETCDF=F`  
+`export SCALE_ENABLE_OPENMP=T`  
+`export SCALE_USE_SINGLEFP=T`  
+  
+`cd scale-rm/src`   
+`make -j8`  
