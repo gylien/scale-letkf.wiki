@@ -36,6 +36,8 @@
 
 * **[[Realtime system]]**
 
+* [[PAWR DA with the merged version]]
+
 ## [Post-processing](https://github.com/gylien/metscripts/wiki/Post-processing-tools-for-SCALE-LETKF)
 
 ## [[Automatic testing]]
