@@ -10,6 +10,7 @@ or copy from
 `git checkout dacycle_OFP`  
 
 #  Compile the codes
+## SCALE
 `export SCALE_SYS=OFP`  
 `export SCALE_ENABLE_PNETCDF=F`  
 `export SCALE_ENABLE_OPENMP=T`  
@@ -17,3 +18,12 @@ or copy from
   
 `cd scale-rm/src`   
 `make -j8`  
+
+## LETKF
+`cd scale-letkf/scale`  
+`make -j2`  
+
+# Run a job  
+`cd run`  
+`ln -sf config/$EXPNAME/config.* .`  
+`nohup ./cycle_ofp.sh >log&`  
