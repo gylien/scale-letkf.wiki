@@ -25,5 +25,10 @@ or copy from
 
 # Run a job  
 `cd run`  
-`ln -sf config/$EXPNAME/config.* .`  
+`ln -sf config/$EXPNAME/config.* .`  (e.g., EXPNAME=D4_500m_20190910)
 `nohup ./cycle_ofp.sh >log&`  
+
+LETKF logs can be monitored by  
+`tail scale-letkf/scale/tmp/scale-letkf_$EXPNAME/cycle_job.o*`  
+  
+   
