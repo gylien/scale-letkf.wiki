@@ -38,6 +38,7 @@ LETKF logs can be monitored by
 ## Analysis & forecast imagery
 Two-dimensional plots drawing radar reflectivity are stored at $OUTDIR/$STIME/dafcst  
    
+## GrADS data
 Analysis and forecast ensemble means (state variables and radar reflectivity) are stored at $OUTDIR/$STIME/mean_grads
 
 # Tunable parameters
