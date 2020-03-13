@@ -25,10 +25,12 @@ or copy from
 
 # Run a job  
 `cd run`  
+`ln -sf config/$EXPNAME/config.* .`  (e.g., EXPNAME=D4_1km_mercator)
+`ln -sf config.main.ofp_honda config.main`  
+`ln -sf config.cycle_honda config.cycle`      
 Edit config.main (e.g., set OUTDIR, OBS, etc.)  
 Edit config.cycle (e.g., STIME, ETIME, etc.)  
 Edit config.nml.letkf (e.g., MIN_RADAR_REF_MEMBER_OBSRAIN, RADAR_SO_SIZE_HORI, etc.)  
-`ln -sf config/$EXPNAME/config.* .`  (e.g., EXPNAME=D4_500m_20190910)    
 `nohup ./cycle_ofp.sh >log&`  
 
 LETKF logs can be monitored by  
