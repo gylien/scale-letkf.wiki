@@ -23,6 +23,8 @@ or copy from
 `cd scale-letkf/scale`  
 `make -j2`  
   
+When uses run a test case near Tokyo (e.g., D4_500m_20190910), please make sure ENABLE_SAITAMA_MPW=T in arch/configure.user.OFP  
+  
 # Run a job  
 `cd run`  
 `ln -sf config/$EXPNAME/config.* .`  (e.g., EXPNAME=D4_500m_20190910)
