@@ -34,7 +34,7 @@
 
 * [[Himawari 8 radiances DA]]
 
-* **[[Realtime system]]**
+* [Realtime system](https://github.com/gylien/scale-letkf/tree/realtime-interface/wiki)
 
 * [[PAWR DA with the merged version]]
 
