@@ -8,9 +8,11 @@ or copy from
 `git clone https://github.com/gylien/scale-letkf.git`  
 `cd scale-letkf`  
 `git checkout dacycle_OFP`  
+If you want to update the above repository to the newest remote, `git pull`  
   
-or  
+or simply   
 `cp /work/hp150019/share/honda/SCALE-LETKF/src/1bce6a0dacycle_OFP.zip YOUR-DIRECTORY` and unzip  
+1bce6a0dacycle_OFP is the newest as of 3/16/2019  
    
 #  Compile the codes
 ## SCALE
