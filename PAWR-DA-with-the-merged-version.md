@@ -25,7 +25,7 @@ or copy from
 
 # Run a job  
 `cd run`  
-`ln -sf config/$EXPNAME/config.* .`  (e.g., EXPNAME=D4_1km_mercator)
+`ln -sf config/$EXPNAME/config.* .`  (e.g., EXPNAME=D4_500m_20190910)
 `ln -sf config.main.ofp_honda config.main`  
 `ln -sf config.cycle_honda config.cycle`      
 Edit config.main (e.g., set OUTDIR, OBS, etc.)  
@@ -42,6 +42,11 @@ Two-dimensional plots drawing radar reflectivity are stored at $OUTDIR/$STIME/da
    
 ## GrADS data
 Analysis and forecast ensemble means (state variables and radar reflectivity) are stored at $OUTDIR/$STIME/mean_grads
+Examples of GrADS control files are stored in config/D4_500m_20190910  
+fcst_ref.ctl: Radar reflectivity and radial velocity simulated from a SCALE forecast  
+mean_pawr_grads.ctl:  Radar reflectivity analysis/guess simulated from the ensemble mean  
+mean_grads.ctl:  Analyzed/first-guess state variables  
+Users need to modify "dset" and "tdef" as your experiment  
 
 # Tunable parameters
 ## PARAM_LETKF
@@ -57,6 +62,8 @@ MAX_NOBS_PER_GRID: Maximum number of observations assimilated in each grid (so-c
 RADAR_SO_SIZE_HORI & RADAR_SO_SIZE_VERT: Super-ob scale for PAWR  
 MIN_RADAR_REF_MEMBER_OBSRAIN: Required rainy members if PAWR observation is rainy
 MIN_RADAR_REF_MEMBER_OBSNORAIN: Required rainy members if PAWR observation is clear  
+RADAR_THIN_HORI: Thinning interval in horizontal (# of grids, RADAR_THIN_HORI=1 corresponds no horizontal thinning)  
+RADAR_THIN_VERT: Thinning interval in vertical (# of grids, RADAR_THIN_VERT=1 corresponds no vertical thinning)  
 
 ## PARAM_OBS_ERROR
 OBSERR_RADAR_REF & OBSERR_RADAR_VR: Observation errors  
