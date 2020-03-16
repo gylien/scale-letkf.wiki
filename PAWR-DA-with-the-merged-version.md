@@ -9,7 +9,8 @@ or copy from
 `cd scale-letkf`  
 `git checkout dacycle_OFP`  
   
-or copy from /work/hp150019/share/honda/SCALE-LETKF/src and unzip  
+or  
+`cp /work/hp150019/share/honda/SCALE-LETKF/src/1bce6a0dacycle_OFP.zip YOUR-DIRECTORY` and unzip  
    
 #  Compile the codes
 ## SCALE
