@@ -70,3 +70,19 @@ RADAR_THIN_VERT: Thinning interval in vertical (# of grids, RADAR_THIN_VERT=1 co
 
 ## PARAM_OBS_ERROR
 OBSERR_RADAR_REF & OBSERR_RADAR_VR: Observation errors  
+  
+# Important setting
+## config.cycle
+STIME: Start time of analysis  
+ETIME: End time of analysis
+TIME_LIMIT: Elapse time limit  
+DACYCLE_RUN_FCST: Run extended (dafcst) forecasts from the analysis (if DACYCLE_RUN_FCST=1)    
+MAX_DACYCLE_RUN_FCST: Maximum number of dacycle forecasts  
+NUM_DACYCLE_FCST_MEM: Number of dafcst members  
+DACYCLE_RUN_FCST_TIME: Forecast time for dacycle forecasts    
+ICYC_DACYCLE_RUN_FCST: Cycle # of 1st dacycle-forecast start (if this is 10, dafcst forecasts are not initiated before the 10th analysis)  
+ICYC_DACYCLE_RUN_ANALYSIS: Cycle # of 1st analysis (if this is 10, no obs are assimilated before the 10th cycle)  
+OUT_GRADS_DAFCST: GrADS output from dafcst  
+OUT_MEAN_GRADS: GrADS output (ensemble-mean analysis/guess)  
+USE_MDET_FCST: if this is 1(0), dafcst foreacsts are initiated from the deterministic member (ensemble mean)  
+
