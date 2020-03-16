@@ -53,23 +53,23 @@ Users need to modify "dset" and "tdef" as your experiment
 
 # Tunable parameters
 ## PARAM_LETKF
-RELAX_ALPHA_SPREAD: Coefficient for RTPS  
-POSITIVE_DEFINITE_Q: Negative qv in analysis is replaced with zero
-POSITIVE_DEFINITE_QHYD: Negative qh (hydrometeors) in analysis are replaced with zero
+* RELAX_ALPHA_SPREAD: Coefficient for RTPS  
+* POSITIVE_DEFINITE_Q: Negative qv in analysis is replaced with zero
+* POSITIVE_DEFINITE_QHYD: Negative qh (hydrometeors) in analysis are replaced with zero
 
 ## PARAM_LETKF_OBS
-HORI_LOCAL & VERT_LOCAL: Localization scales 
-MAX_NOBS_PER_GRID: Maximum number of observations assimilated in each grid (so-called "observation number limit")  
+* HORI_LOCAL & VERT_LOCAL: Localization scales 
+* MAX_NOBS_PER_GRID: Maximum number of observations assimilated in each grid (so-called "observation number limit")  
 
 ## PARAM_LETKF_RADAR
-RADAR_SO_SIZE_HORI & RADAR_SO_SIZE_VERT: Super-ob scale for PAWR  
-MIN_RADAR_REF_MEMBER_OBSRAIN: Required rainy members if PAWR observation is rainy
-MIN_RADAR_REF_MEMBER_OBSNORAIN: Required rainy members if PAWR observation is clear  
-RADAR_THIN_HORI: Thinning interval in horizontal (# of grids, RADAR_THIN_HORI=1 corresponds no horizontal thinning)  
-RADAR_THIN_VERT: Thinning interval in vertical (# of grids, RADAR_THIN_VERT=1 corresponds no vertical thinning)  
+* RADAR_SO_SIZE_HORI & RADAR_SO_SIZE_VERT: Super-ob scale for PAWR  
+* MIN_RADAR_REF_MEMBER_OBSRAIN: Required rainy members if PAWR observation is rainy
+* MIN_RADAR_REF_MEMBER_OBSNORAIN: Required rainy members if PAWR observation is clear  
+* RADAR_THIN_HORI: Thinning interval in horizontal (# of grids, RADAR_THIN_HORI=1 corresponds no horizontal thinning)  
+* RADAR_THIN_VERT: Thinning interval in vertical (# of grids, RADAR_THIN_VERT=1 corresponds no vertical thinning)  
 
 ## PARAM_OBS_ERROR
-OBSERR_RADAR_REF & OBSERR_RADAR_VR: Observation errors  
+* OBSERR_RADAR_REF & OBSERR_RADAR_VR: Observation errors  
   
 # Important setting
 ## config.cycle
@@ -78,11 +78,11 @@ OBSERR_RADAR_REF & OBSERR_RADAR_VR: Observation errors
 * TIME_LIMIT: Elapse time limit  
 * DACYCLE_RUN_FCST: Run extended (dafcst) forecasts from the analysis (if DACYCLE_RUN_FCST=1)    
 * MAX_DACYCLE_RUN_FCST: Maximum number of dacycle forecasts  
-NUM_DACYCLE_FCST_MEM: Number of dafcst members  
-DACYCLE_RUN_FCST_TIME: Forecast time for dacycle forecasts    
-ICYC_DACYCLE_RUN_FCST: Cycle # of 1st dacycle-forecast start (if this is 10, dafcst forecasts are not initiated before the 10th analysis)  
-ICYC_DACYCLE_RUN_ANALYSIS: Cycle # of 1st analysis (if this is 10, no obs are assimilated before the 10th cycle)  
-OUT_GRADS_DAFCST: GrADS output from dafcst  
-OUT_MEAN_GRADS: GrADS output (ensemble-mean analysis/guess)  
-USE_MDET_FCST: if this is 1(0), dafcst foreacsts are initiated from the deterministic member (ensemble mean)  
+* NUM_DACYCLE_FCST_MEM: Number of dafcst members  
+* DACYCLE_RUN_FCST_TIME: Forecast time for dacycle forecasts    
+* ICYC_DACYCLE_RUN_FCST: Cycle # of 1st dacycle-forecast start (if this is 10, dafcst forecasts are not initiated before the 10th analysis)  
+* ICYC_DACYCLE_RUN_ANALYSIS: Cycle # of 1st analysis (if this is 10, no obs are assimilated before the 10th cycle)  
+* OUT_GRADS_DAFCST: GrADS output from dafcst  
+* OUT_MEAN_GRADS: GrADS output (ensemble-mean analysis/guess)  
+* USE_MDET_FCST: if this is 1(0), dafcst foreacsts are initiated from the deterministic member (ensemble mean)  
 
