@@ -73,11 +73,11 @@ OBSERR_RADAR_REF & OBSERR_RADAR_VR: Observation errors
   
 # Important setting
 ## config.cycle
-STIME: Start time of analysis  
-ETIME: End time of analysis
-TIME_LIMIT: Elapse time limit  
-DACYCLE_RUN_FCST: Run extended (dafcst) forecasts from the analysis (if DACYCLE_RUN_FCST=1)    
-MAX_DACYCLE_RUN_FCST: Maximum number of dacycle forecasts  
+* STIME: Start time of analysis  
+* ETIME: End time of analysis
+* TIME_LIMIT: Elapse time limit  
+* DACYCLE_RUN_FCST: Run extended (dafcst) forecasts from the analysis (if DACYCLE_RUN_FCST=1)    
+* MAX_DACYCLE_RUN_FCST: Maximum number of dacycle forecasts  
 NUM_DACYCLE_FCST_MEM: Number of dafcst members  
 DACYCLE_RUN_FCST_TIME: Forecast time for dacycle forecasts    
 ICYC_DACYCLE_RUN_FCST: Cycle # of 1st dacycle-forecast start (if this is 10, dafcst forecasts are not initiated before the 10th analysis)  
