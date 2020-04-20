@@ -18,8 +18,8 @@ df25a02dacycle_OFP.zip is the newest as of 4/20/2020
 #  Compile the codes
 
 ## Intel compiler
-`module unload intel`
-`module load intel/2019.5.281`
+`module unload intel`  
+`module load intel/2019.5.281`  
 
 ## SCALE
 `export SCALE_SYS=OFP`  
