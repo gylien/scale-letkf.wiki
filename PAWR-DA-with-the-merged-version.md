@@ -2,7 +2,7 @@
 ## SCALE 
 https://gitlab.com/scale-met/scale/-/tree/LETKF-5.3.6/scale-rm/src  
 or copy from   
-/work/hp150019/share/honda/SCALE-LETKF/src/scale-LETKF-5.3.5+.tar.gz (on OFP)
+/work/hp150019/share/honda/SCALE-LETKF/src/scale-LETKF-5.3.6.tar.gz (on OFP)
   
 ## LETKF
 `git clone https://github.com/gylien/scale-letkf.git`  
