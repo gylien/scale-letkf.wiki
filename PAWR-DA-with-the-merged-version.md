@@ -35,11 +35,11 @@ ef56421dacycle_OFP.zip (as of 4/28/2020)
 `cd scale-letkf/scale`  
 `make -j2`  
   
-When uses run a test case near Tokyo (e.g., D4_500m_20190910), please make sure ENABLE_SAITAMA_MPW=T in arch/configure.user.OFP  
+When uses run a test case near Tokyo (e.g., D4_500m_testcases or D4_500m_20190910), please make sure ENABLE_SAITAMA_MPW=T in arch/configure.user.OFP  
   
 # Run a job  
 `cd run`  
-`ln -sf config/$EXPNAME/config.* .`  (e.g., EXPNAME=D4_500m_20190910)
+`ln -sf config/$EXPNAME/config.* .`  (e.g., EXPNAME= D4_500m_testcases or D4_500m_20190910)
 `ln -sf config.main.ofp_honda config.main`  
 `ln -sf config.cycle_honda config.cycle`      
 Edit config.main (e.g., set OUTDIR, OBS, etc.)  
@@ -56,7 +56,7 @@ Two-dimensional plots drawing radar reflectivity are stored at $OUTDIR/$STIME/da
      
 ## GrADS data
 Analysis and forecast ensemble means (state variables and radar reflectivity) are stored at $OUTDIR/$STIME/mean_grads
-Examples of GrADS control files are stored in config/D4_500m_20190910  
+Examples of GrADS control files are stored in config/D4_500m_testcases   
   
 fcst_ref.ctl: Radar reflectivity and radial velocity simulated from a SCALE forecast  
 mean_pawr_grads.ctl:  Radar reflectivity analysis/guess simulated from the ensemble mean  
@@ -85,7 +85,7 @@ Users need to modify "dset" and "tdef" as your experiment
   
 # Important setting
 ## config.cycle
-* STIME: Start time of analysis  
+* STIME: Start time of analysis (In D4_500m_testcases, 4 cases are available as of 4/28/2020)  
 * ETIME: End time of analysis
 * TIME_LIMIT: Elapse time limit  
 * DACYCLE_RUN_FCST: Run extended (dafcst) forecasts from the analysis (if DACYCLE_RUN_FCST=1)    
