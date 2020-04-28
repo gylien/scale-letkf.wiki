@@ -12,8 +12,9 @@ If you want to update the above repository to the newest remote, `git pull`
   
 or simply   
 `cp /work/hp150019/share/honda/SCALE-LETKF/src/2349224dacycle_OFP.zip YOUR-DIRECTORY` and unzip  
-1bce6a0dacycle_OFP is the newest as of 3/16/2020  
-2349224dacycle_OFP.zip is the newest as of 4/20/2020  
+1bce6a0dacycle_OFP (as of 3/16/2020)  
+2349224dacycle_OFP.zip (as of 4/20/2020)  
+ef56421dacycle_OFP.zip (as of 4/28/2020)   
    
 #  Compile the codes
 
